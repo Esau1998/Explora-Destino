@@ -1,0 +1,508 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+    Layout = "_Layout";
+
+    var agencia = ViewBag.ConfiguracionAgencia as ExploraDestinos.Models.ConfiguracionAgencia;
+
+    var nombreAgencia = agencia?.NombreAgencia ?? "ExploraDestinos";
+    var eslogan = agencia?.Eslogan ?? "Descubre lugares, vive experiencias.";
+    var descripcion = agencia?.Descripcion ?? "Explora nuevos lugares, descubre culturas y vive experiencias inolvidables.";
+}
+
+<style>
+    .inicio-pagina {
+        --verde: #176b52;
+        --verde-oscuro: #104b3b;
+        --menta: #e9f4ee;
+        color: #244238;
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    .inicio-hero {
+        min-height: 520px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 65px 20px;
+        background: linear-gradient(rgba(8, 39, 31, .45), rgba(8, 39, 31, .58)), url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat;
+        color: white;
+    }
+
+    .inicio-hero-contenido {
+        max-width: 850px;
+        width: 100%;
+    }
+
+    /* LOGO MÁS GRANDE */
+    .inicio-logo {
+        width: 170px;
+        height: 170px;
+        object-fit: contain;
+        object-position: center;
+        background: linear-gradient(145deg, #f2faf5, #dceee4);
+        padding: 5px;
+        border: 1px solid #c7ded1;
+        border-radius: 28px;
+        margin-bottom: 22px;
+        box-shadow: 0 12px 30px rgba(8, 39, 31, .25);
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+        .inicio-logo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 16px 35px rgba(8, 39, 31, .30);
+        }
+
+    .inicio-hero h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(38px, 6vw, 68px);
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .inicio-eslogan {
+        font-size: 21px !important;
+        font-weight: 700;
+        margin-bottom: 12px !important;
+    }
+
+    .inicio-hero p {
+        font-size: 17px;
+        line-height: 1.8;
+        margin-bottom: 28px;
+    }
+
+    .inicio-boton {
+        display: inline-block;
+        background: white;
+        color: var(--verde-oscuro);
+        padding: 14px 28px;
+        border-radius: 30px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: .25s ease;
+    }
+
+        .inicio-boton:hover {
+            background: var(--menta);
+            color: var(--verde-oscuro);
+            transform: translateY(-3px);
+        }
+
+    .inicio-nosotros {
+        padding: 75px 20px;
+        background: #f5f8f5;
+        scroll-margin-top: 100px;
+    }
+
+    .inicio-contenedor {
+        max-width: 1150px;
+        margin: auto;
+    }
+
+    .inicio-titulo {
+        text-align: center;
+        margin-bottom: 45px;
+    }
+
+        .inicio-titulo h2 {
+            color: var(--verde-oscuro);
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .inicio-titulo p {
+            color: #667b70;
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.8;
+        }
+
+    .inicio-tarjetas {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    .inicio-tarjeta {
+        background: white;
+        border-radius: 20px;
+        padding: 30px 25px;
+        box-shadow: 0 8px 25px rgba(20, 65, 48, .08);
+        transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+        .inicio-tarjeta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 30px rgba(20, 65, 48, .13);
+        }
+
+    .inicio-tarjeta-icono {
+        width: 55px;
+        height: 55px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--menta);
+        color: var(--verde);
+        border-radius: 15px;
+        font-size: 25px;
+        margin-bottom: 20px;
+    }
+
+    .inicio-tarjeta h3 {
+        color: var(--verde-oscuro);
+        font-size: 21px;
+        margin-bottom: 12px;
+    }
+
+    .inicio-tarjeta p {
+        color: #66776e;
+        line-height: 1.7;
+    }
+
+    .inicio-tarjeta details {
+        margin-top: 20px;
+        border-top: 1px solid #e5eee8;
+        padding-top: 15px;
+    }
+
+    .inicio-tarjeta summary {
+        color: var(--verde);
+        font-weight: 700;
+        cursor: pointer;
+        list-style: none;
+    }
+
+        .inicio-tarjeta summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .inicio-tarjeta summary::after {
+            content: "+";
+            float: right;
+            font-size: 20px;
+        }
+
+    .inicio-tarjeta details[open] summary::after {
+        content: "−";
+    }
+
+    .inicio-detalle {
+        padding-top: 12px;
+        font-size: 14px;
+        line-height: 1.8;
+        color: #66776e;
+    }
+
+    .inicio-contacto {
+        padding: 75px 20px;
+        background: white;
+        scroll-margin-top: 100px;
+    }
+
+    .contacto-redes {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        max-width: 850px;
+        margin: 35px auto 0;
+    }
+
+    .contacto-red {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        padding: 30px 20px;
+        border: 1px solid #e4eee7;
+        border-radius: 20px;
+        color: #33443b;
+        text-decoration: none;
+        background: #f8fbf9;
+        transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+        .contacto-red:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 13px 28px rgba(0, 0, 0, .13);
+        }
+
+        .contacto-red svg {
+            width: 48px;
+            height: 48px;
+            display: block;
+            transition: transform .25s ease;
+        }
+
+        .contacto-red:hover svg {
+            transform: scale(1.12);
+        }
+
+        .contacto-red strong {
+            font-size: 17px;
+        }
+
+        .contacto-red.facebook {
+            color: #1877F2;
+        }
+
+            .contacto-red.facebook svg {
+                fill: currentColor;
+            }
+
+            .contacto-red.facebook:hover {
+                background: #edf4ff;
+                border-color: #1877F2;
+            }
+
+        .contacto-red.instagram {
+            color: #E1306C;
+        }
+
+            .contacto-red.instagram svg {
+                fill: none;
+                stroke: url(#instagramGradient);
+                stroke-width: 2;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+
+                .contacto-red.instagram svg .punto-instagram {
+                    fill: #FCAF45;
+                    stroke: none;
+                }
+
+            .contacto-red.instagram:hover {
+                background: #fff0f5;
+                border-color: #E1306C;
+            }
+
+        .contacto-red.tiktok {
+            color: #111111;
+        }
+
+            .contacto-red.tiktok svg {
+                fill: #111111;
+            }
+
+            .contacto-red.tiktok:hover {
+                background: #f1f1f1;
+                border-color: #111111;
+            }
+
+    .contacto-aviso {
+        text-align: center;
+        color: #829187;
+        font-size: 13px;
+        margin-top: 28px;
+    }
+
+    @@media (max-width: 800px) {
+        .inicio-tarjetas {
+            grid-template-columns: 1fr;
+        }
+
+        .contacto-redes {
+            grid-template-columns: 1fr;
+            max-width: 400px;
+        }
+
+        .inicio-hero {
+            min-height: 430px;
+        }
+
+        .inicio-logo {
+            width: 145px;
+            height: 145px;
+        }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .inicio-pagina *,
+        .inicio-pagina *::before,
+        .inicio-pagina *::after {
+            transition: none !important;
+        }
+    }
+</style>
+
+<div class="inicio-pagina">
+
+    <!-- PORTADA -->
+    <section class="inicio-hero">
+        <div class="inicio-hero-contenido">
+
+            @if (!string.IsNullOrWhiteSpace(agencia?.LogoUrl))
+            {
+                <img src="@agencia.LogoUrl"
+                     alt="Logo de @nombreAgencia"
+                     class="inicio-logo" />
+            }
+
+            <h1>@nombreAgencia</h1>
+
+            <p class="inicio-eslogan">@eslogan</p>
+
+            <p>@descripcion</p>
+
+            <a asp-controller="Destinos"
+               asp-action="Index"
+               class="inicio-boton">
+                Explorar destinos
+            </a>
+        </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section class="inicio-nosotros" id="nosotros">
+        <div class="inicio-contenedor">
+
+            <div class="inicio-titulo">
+                <h2>Conoce @nombreAgencia</h2>
+                <p>@descripcion</p>
+            </div>
+
+            <div class="inicio-tarjetas">
+
+                <article class="inicio-tarjeta">
+                    <div class="inicio-tarjeta-icono">🌎</div>
+                    <h3>¿Quiénes somos?</h3>
+                    <p>@descripcion</p>
+                    <details>
+                        <summary>Conocer más</summary>
+                        <div class="inicio-detalle">@eslogan</div>
+                    </details>
+                </article>
+
+                <article class="inicio-tarjeta">
+                    <div class="inicio-tarjeta-icono">🧭</div>
+                    <h3>Nuestra misión</h3>
+                    <p>
+                        Facilitar el descubrimiento de destinos turísticos
+                        mediante una experiencia accesible y organizada.
+                    </p>
+                    <details>
+                        <summary>Conocer más</summary>
+                        <div class="inicio-detalle">
+                            Ayudamos a los visitantes a conocer nuevos
+                            destinos, sus características y atractivos.
+                        </div>
+                    </details>
+                </article>
+
+                <article class="inicio-tarjeta">
+                    <div class="inicio-tarjeta-icono">✨</div>
+                    <h3>Nuestra visión</h3>
+                    <p>
+                        Ofrecer una plataforma que inspire a las personas
+                        a descubrir y explorar diferentes destinos.
+                    </p>
+                    <details>
+                        <summary>Conocer más</summary>
+                        <div class="inicio-detalle">
+                            Queremos seguir mejorando la experiencia de
+                            nuestros visitantes y presentar nuevos destinos.
+                        </div>
+                    </details>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO Y REDES -->
+    <section class="inicio-contacto" id="contacto">
+        <div class="inicio-contenedor">
+
+            <div class="inicio-titulo">
+                <h2>Conéctate con @nombreAgencia</h2>
+                <p>
+                    Encuentra nuestros medios de contacto y redes sociales.
+                </p>
+            </div>
+
+            <div class="contacto-redes">
+
+                @if (!string.IsNullOrWhiteSpace(agencia?.FacebookUrl))
+                {
+                    <a class="contacto-red facebook"
+                       href="@agencia.FacebookUrl"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Facebook">
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4z" />
+                        </svg>
+                        <strong>Facebook</strong>
+                    </a>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(agencia?.InstagramUrl))
+                {
+                    <a class="contacto-red instagram"
+                       href="@agencia.InstagramUrl"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Instagram">
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="instagramGradient"
+                                                x1="0%" y1="100%"
+                                                x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#FCAF45" />
+                                    <stop offset="35%" stop-color="#F77737" />
+                                    <stop offset="65%" stop-color="#E1306C" />
+                                    <stop offset="100%" stop-color="#833AB4" />
+                                </linearGradient>
+                            </defs>
+                            <rect x="3" y="3" width="18" height="18" rx="5" />
+                            <circle cx="12" cy="12" r="4" />
+                            <circle class="punto-instagram" cx="17.5" cy="6.8" r="1" />
+                        </svg>
+                        <strong>Instagram</strong>
+                    </a>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(agencia?.TikTokUrl))
+                {
+                    <a class="contacto-red tiktok"
+                       href="@agencia.TikTokUrl"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="TikTok">
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="#25F4EE"
+                                  d="M17 4.5c.7 1.4 1.8 2.3 3.4 2.6v3.1c-1.5-.1-2.8-.6-3.9-1.4v6.1c0 3.6-2.8 5.9-6 5.9-2.8 0-5.1-2.2-5.1-5.1 0-3.2 2.8-5.6 6-5.2v3.2c-1.6-.4-2.8.5-2.8 2 0 1.1.8 1.9 1.9 1.9 1.3 0 2.2-.9 2.2-2.6V3h3.3c.1.5.4 1 .7 1.5z"
+                                  transform="translate(-1 0)" />
+                            <path fill="#FE2C55"
+                                  d="M17 4.5c.7 1.4 1.8 2.3 3.4 2.6v3.1c-1.5-.1-2.8-.6-3.9-1.4v6.1c0 3.6-2.8 5.9-6 5.9-2.8 0-5.1-2.2-5.1-5.1 0-3.2 2.8-5.6 6-5.2v3.2c-1.6-.4-2.8.5-2.8 2 0 1.1.8 1.9 1.9 1.9 1.3 0 2.2-.9 2.2-2.6V3h3.3c.1.5.4 1 .7 1.5z"
+                                  transform="translate(1 0)" />
+                            <path fill="#111111"
+                                  d="M17 4.5c.7 1.4 1.8 2.3 3.4 2.6v3.1c-1.5-.1-2.8-.6-3.9-1.4v6.1c0 3.6-2.8 5.9-6 5.9-2.8 0-5.1-2.2-5.1-5.1 0-3.2 2.8-5.6 6-5.2v3.2c-1.6-.4-2.8.5-2.8 2 0 1.1.8 1.9 1.9 1.9 1.3 0 2.2-.9 2.2-2.6V3h3.3c.1.5.4 1 .7 1.5z" />
+                        </svg>
+                        <strong>TikTok</strong>
+                    </a>
+                }
+
+            </div>
+
+            @if (string.IsNullOrWhiteSpace(agencia?.FacebookUrl)
+                && string.IsNullOrWhiteSpace(agencia?.InstagramUrl)
+                && string.IsNullOrWhiteSpace(agencia?.TikTokUrl))
+            {
+                <p class="contacto-aviso">
+                    Próximamente podrás encontrar nuestras redes sociales.
+                </p>
+            }
+
+        </div>
+    </section>
+
+</div>

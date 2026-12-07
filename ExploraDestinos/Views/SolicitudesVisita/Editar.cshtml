@@ -1,0 +1,300 @@
+﻿@model ExploraDestinos.Models.SolicitudVisita
+
+@{
+    ViewData["Title"] = "Editar solicitud";
+    Layout = "_Layout";
+}
+
+<style>
+    .editar-pagina {
+        --verde: #174c40;
+        --verde-oscuro: #103a32;
+        font-family: 'DM Sans', sans-serif;
+        background: #f7f8f4;
+        min-height: 100vh;
+        padding: 40px 18px;
+        color: #24352e;
+    }
+
+    .editar-contenedor {
+        max-width: 760px;
+        margin: auto;
+    }
+
+    .editar-encabezado {
+        margin-bottom: 25px;
+    }
+
+        .editar-encabezado a {
+            color: var(--verde);
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 18px;
+        }
+
+        .editar-encabezado h1 {
+            color: var(--verde-oscuro);
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 36px;
+            margin: 0 0 8px;
+        }
+
+        .editar-encabezado p {
+            color: #64736b;
+            margin: 0;
+        }
+
+    .editar-tarjeta {
+        background: white;
+        border: 1px solid #e8eee8;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 8px 28px rgba(20,55,40,.06);
+    }
+
+    .editar-destino {
+        background: #eaf3ec;
+        border-radius: 13px;
+        padding: 17px 20px;
+        margin-bottom: 25px;
+    }
+
+        .editar-destino small {
+            color: #64736b;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .editar-destino strong {
+            color: var(--verde);
+            font-size: 19px;
+        }
+
+    .editar-campo {
+        margin-bottom: 21px;
+    }
+
+        .editar-campo label {
+            display: block;
+            color: var(--verde-oscuro);
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .editar-campo input,
+        .editar-campo textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #dce5dc;
+            border-radius: 10px;
+            background: #fbfcfa;
+            color: #24352e;
+            font-family: inherit;
+            font-size: 14px;
+            box-sizing: border-box;
+            outline: none;
+            transition: .2s;
+        }
+
+            .editar-campo input:focus,
+            .editar-campo textarea:focus {
+                border-color: #24664f;
+                box-shadow: 0 0 0 3px rgba(36,102,79,.10);
+            }
+
+        .editar-campo textarea {
+            min-height: 115px;
+            resize: vertical;
+        }
+
+    .editar-error {
+        color: #b42318;
+        font-size: 13px;
+        display: block;
+        margin-top: 6px;
+    }
+
+    .editar-nota {
+        background: #fff7e8;
+        color: #79521d;
+        padding: 13px 16px;
+        border-radius: 10px;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 23px;
+    }
+
+    .editar-acciones {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+
+    .editar-boton {
+        border: none;
+        border-radius: 30px;
+        padding: 13px 24px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 800;
+        cursor: pointer;
+        text-decoration: none;
+        text-align: center;
+        transition: .2s;
+    }
+
+    .editar-guardar {
+        background: var(--verde);
+        color: white;
+    }
+
+        .editar-guardar:hover {
+            background: var(--verde-oscuro);
+            transform: translateY(-2px);
+        }
+
+    .editar-cancelar {
+        background: #edf1ed;
+        color: #43534a;
+    }
+
+        .editar-cancelar:hover {
+            background: #dfe7df;
+        }
+
+    @@media(max-width: 550px) {
+        .editar-pagina {
+            padding: 25px 13px;
+        }
+
+        .editar-tarjeta {
+            padding: 21px 17px;
+        }
+
+        .editar-encabezado h1 {
+            font-size: 30px;
+        }
+
+        .editar-acciones {
+            flex-direction: column;
+        }
+
+        .editar-boton {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    }
+</style>
+
+<div class="editar-pagina">
+    <main class="editar-contenedor">
+
+        <header class="editar-encabezado">
+            <a asp-controller="SolicitudesVisita"
+               asp-action="MisSolicitudes">
+                ← Volver a mis solicitudes
+            </a>
+
+            <h1>Editar solicitud</h1>
+
+            <p>
+                Actualiza los datos de tu visita antes de que
+                el administrador responda.
+            </p>
+        </header>
+
+        <section class="editar-tarjeta">
+
+            <div class="editar-destino">
+                <small>Destino seleccionado</small>
+                <strong>
+                    @(Model.Destino?.Nombre ?? "Destino turístico")
+                </strong>
+            </div>
+
+            <div class="editar-nota">
+                Puedes modificar la fecha, hora, cantidad de personas
+                y mensaje. Tus datos personales y el destino se
+                mantienen sin cambios.
+            </div>
+
+            <form asp-controller="SolicitudesVisita"
+                  asp-action="Editar"
+                  asp-route-id="@Model.Id"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="All"
+                     class="editar-error">
+                </div>
+
+                <div class="editar-campo">
+                    <label for="FechaVisita">Fecha y hora de visita</label>
+
+                    <input type="datetime-local"
+                           id="FechaVisita"
+                           name="FechaVisita"
+                           value="@(Model.FechaVisita?.ToString("yyyy-MM-ddTHH:mm"))"
+                           required />
+
+                    <span class="editar-error"
+                          asp-validation-for="FechaVisita">
+                    </span>
+                </div>
+
+                <div class="editar-campo">
+                    <label for="CantidadPersonas">
+                        Cantidad de personas
+                    </label>
+
+                    <input type="number"
+                           id="CantidadPersonas"
+                           name="CantidadPersonas"
+                           value="@Model.CantidadPersonas"
+                           min="1"
+                           max="50"
+                           required />
+
+                    <span class="editar-error"
+                          asp-validation-for="CantidadPersonas">
+                    </span>
+                </div>
+
+                <div class="editar-campo">
+                    <label for="Mensaje">Mensaje adicional</label>
+
+                    <textarea id="Mensaje"
+                              name="Mensaje"
+                              maxlength="1000"
+                              placeholder="Escribe algún detalle sobre tu visita...">@Model.Mensaje</textarea>
+
+                    <span class="editar-error"
+                          asp-validation-for="Mensaje">
+                    </span>
+                </div>
+
+                <div class="editar-acciones">
+
+                    <button type="submit"
+                            class="editar-boton editar-guardar">
+                        Guardar cambios
+                    </button>
+
+                    <a asp-controller="SolicitudesVisita"
+                       asp-action="MisSolicitudes"
+                       class="editar-boton editar-cancelar">
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+</div>

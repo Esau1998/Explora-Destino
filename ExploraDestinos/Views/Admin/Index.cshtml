@@ -1,0 +1,773 @@
+﻿@{
+    ViewData["Title"] = "Panel de administración";
+    Layout = "_Layout";
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    .admin-dashboard {
+        --verde: #176b52;
+        --oscuro: #103d32;
+        --texto: #173e32;
+        font-family: 'DM Sans', sans-serif;
+        padding: 25px;
+        color: var(--texto);
+        max-width: 1800px;
+        margin: auto;
+    }
+
+    .admin-hero {
+        min-height: 350px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 40px 25px;
+        margin-bottom: 28px;
+        border-radius: 22px;
+        overflow: hidden;
+        background: linear-gradient(rgba(4,39,31,.58), rgba(4,39,31,.75)), url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=90') center 52% / cover no-repeat;
+        box-shadow: 0 12px 30px rgba(15,55,42,.13);
+    }
+
+    .admin-hero-contenido {
+        max-width: 850px;
+        color: white;
+    }
+
+    .admin-hero-etiqueta {
+        display: inline-flex;
+        padding: 10px 19px;
+        margin-bottom: 18px;
+        border: 1px solid rgba(255,255,255,.35);
+        border-radius: 30px;
+        background: rgba(220,238,229,.19);
+        color: #e5f5e9;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .admin-hero h1 {
+        margin: 0 0 17px;
+        color: white;
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(30px,4vw,47px);
+        line-height: 1.2;
+    }
+
+    .admin-hero-decoracion {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        margin: 0 auto 18px;
+        color: #b8e3c9;
+        font-size: 25px;
+    }
+
+        .admin-hero-decoracion span {
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg,transparent,#9bd1ad);
+        }
+
+            .admin-hero-decoracion span:last-child {
+                background: linear-gradient(90deg,#9bd1ad,transparent);
+            }
+
+    .admin-hero p {
+        max-width: 690px;
+        margin: 0 auto 23px;
+        color: #f0f7f2;
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .admin-hero-boton {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        padding: 13px 25px;
+        border: 1px solid #d9eee2;
+        border-radius: 12px;
+        background: #dceee5;
+        color: #103d32;
+        font-size: 14px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: .3s ease;
+    }
+
+        .admin-hero-boton:hover {
+            transform: translateY(-3px);
+            background: white;
+            color: #103d32;
+        }
+
+    /* ENCABEZADOS */
+
+    .admin-seccion-encabezado {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 6px;
+        margin: 30px 0 22px;
+    }
+
+        .admin-seccion-encabezado h2 {
+            margin: 0;
+            color: var(--oscuro);
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(25px,3vw,33px);
+            font-weight: 700;
+        }
+
+        .admin-seccion-encabezado p {
+            margin: 0;
+            color: #84938c;
+            font-size: 13px;
+        }
+
+    /* ESTADÍSTICAS */
+
+    .admin-estadisticas {
+        display: grid;
+        grid-template-columns: repeat(4,minmax(0,1fr));
+        gap: 16px;
+    }
+
+    .admin-estadistica {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        min-width: 0;
+        padding: 20px;
+        border: 1px solid #e7eee9;
+        border-radius: 17px;
+        background: white;
+        box-shadow: 0 5px 18px rgba(25,60,45,.045);
+        transition: .25s ease;
+    }
+
+        .admin-estadistica:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(25,75,55,.10);
+        }
+
+    .admin-estadistica-icono {
+        display: grid;
+        place-items: center;
+        flex: 0 0 53px;
+        width: 53px;
+        height: 53px;
+        border-radius: 14px;
+        background: #dcefe4;
+        color: #14513e;
+        font-size: 25px;
+    }
+
+    .admin-estadistica:nth-child(2) .admin-estadistica-icono {
+        background: #e0effb;
+        color: #17649a;
+    }
+
+    .admin-estadistica:nth-child(3) .admin-estadistica-icono {
+        background: #fff0d7;
+        color: #a56a12;
+    }
+
+    .admin-estadistica:nth-child(4) .admin-estadistica-icono {
+        background: #f0e6f7;
+        color: #70418b;
+    }
+
+    .admin-estadistica-info {
+        min-width: 0;
+    }
+
+        .admin-estadistica-info span {
+            display: block;
+            margin-bottom: 5px;
+            color: #77877e;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .admin-estadistica-info strong {
+            display: block;
+            color: #103d32;
+            font-size: 27px;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .admin-estadistica-info small {
+            display: block;
+            margin-top: 5px;
+            color: #99a69e;
+            font-size: 10px;
+        }
+
+    /* TARJETAS DE GESTIÓN */
+
+    .admin-tarjetas {
+        display: grid;
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: 18px;
+    }
+
+    .admin-tarjeta {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        min-width: 0;
+        min-height: 205px;
+        padding: 22px 19px;
+        border: 1px solid #e8eee9;
+        border-radius: 19px;
+        background: rgba(255,255,255,.96);
+        box-shadow: 0 5px 20px rgba(25,60,45,.045);
+        transition: .3s ease;
+    }
+
+        .admin-tarjeta:hover {
+            transform: translateY(-5px);
+            border-color: #c5dfd0;
+            box-shadow: 0 14px 30px rgba(25,75,55,.11);
+        }
+
+    .admin-tarjeta-icono {
+        display: grid;
+        place-items: center;
+        flex: 0 0 58px;
+        width: 58px;
+        height: 58px;
+        border-radius: 15px;
+        background: #dcefe4;
+        color: #14513e;
+        font-size: 28px;
+    }
+
+    .admin-tarjeta:nth-child(2) .admin-tarjeta-icono {
+        background: #fff0d7;
+        color: #a56a12;
+    }
+
+    .admin-tarjeta:nth-child(3) .admin-tarjeta-icono {
+        background: #e0effb;
+        color: #17649a;
+    }
+
+    .admin-tarjeta:nth-child(4) .admin-tarjeta-icono {
+        background: #f0e6f7;
+        color: #70418b;
+    }
+
+    .admin-tarjeta:nth-child(5) .admin-tarjeta-icono {
+        background: #e5edfc;
+        color: #425eaa;
+    }
+
+    .admin-tarjeta:nth-child(6) .admin-tarjeta-icono {
+        background: #fce8e2;
+        color: #b45c40;
+    }
+
+    .admin-tarjeta-contenido {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .admin-tarjeta h3 {
+        margin: 3px 0 8px;
+        color: var(--oscuro);
+        font-size: 18px;
+        font-weight: 800;
+    }
+
+    .admin-tarjeta p {
+        min-height: 65px;
+        margin: 0 0 13px;
+        color: #78877f;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .admin-tarjeta a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        padding: 11px 9px;
+        border: 1px solid #b9ddca;
+        border-radius: 10px;
+        background: #fbfdfb;
+        color: #15533e;
+        font-size: 11px;
+        font-weight: 800;
+        text-align: center;
+        text-decoration: none;
+        transition: .25s ease;
+    }
+
+    .admin-tarjeta:nth-child(2) a {
+        border-color: #f5d49a;
+        color: #a56813;
+    }
+
+    .admin-tarjeta:nth-child(3) a {
+        border-color: #b9d9f5;
+        color: #17649a;
+    }
+
+    .admin-tarjeta:nth-child(4) a {
+        border-color: #dfc3ed;
+        color: #70418b;
+    }
+
+    .admin-tarjeta:nth-child(5) a {
+        border-color: #c6d3f3;
+        color: #425eaa;
+    }
+
+    .admin-tarjeta:nth-child(6) a {
+        border-color: #f2cbbd;
+        color: #b45c40;
+    }
+
+    .admin-tarjeta a:hover {
+        background: #176b52;
+        border-color: #176b52;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .admin-tarjeta:nth-child(2) a:hover {
+        background: #a56813;
+        border-color: #a56813;
+    }
+
+    .admin-tarjeta:nth-child(3) a:hover {
+        background: #17649a;
+        border-color: #17649a;
+    }
+
+    .admin-tarjeta:nth-child(4) a:hover {
+        background: #70418b;
+        border-color: #70418b;
+    }
+
+    .admin-tarjeta:nth-child(5) a:hover {
+        background: #425eaa;
+        border-color: #425eaa;
+    }
+
+    .admin-tarjeta:nth-child(6) a:hover {
+        background: #b45c40;
+        border-color: #b45c40;
+    }
+
+    .admin-tarjeta-detalle {
+        display: block;
+        margin: -5px 0 11px;
+        color: #8b9991;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    /* BANNER INFERIOR */
+
+    .admin-franja {
+        display: flex;
+        align-items: center;
+        min-height: 112px;
+        overflow: hidden;
+        margin-top: 25px;
+        padding: 22px 35px;
+        border: 1px solid #d1e6d8;
+        border-radius: 19px;
+        background: linear-gradient(90deg,rgba(226,241,231,.97),rgba(226,241,231,.83),rgba(226,241,231,.2)), url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=85') center 53% / cover no-repeat;
+    }
+
+    .admin-franja-contenido {
+        max-width: 650px;
+    }
+
+    .admin-franja h3 {
+        margin: 0 0 6px;
+        color: #103d32;
+        font-family: 'Playfair Display',serif;
+        font-size: 23px;
+    }
+
+    .admin-franja p {
+        margin: 0;
+        color: #64786d;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    /* RESPONSIVE */
+
+    @@media (max-width: 1100px) {
+        .admin-estadisticas {
+            grid-template-columns: repeat(2,minmax(0,1fr));
+        }
+
+        .admin-tarjetas {
+            grid-template-columns: repeat(2,minmax(0,1fr));
+        }
+    }
+
+    @@media (max-width: 650px) {
+        .admin-dashboard {
+            padding: 15px 12px 25px;
+        }
+
+        .admin-hero {
+            min-height: 340px;
+            padding: 28px 17px;
+        }
+
+            .admin-hero h1 {
+                font-size: 30px;
+            }
+
+            .admin-hero p {
+                font-size: 13px;
+            }
+
+        .admin-hero-decoracion span {
+            width: 60px;
+        }
+
+        .admin-estadisticas {
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .admin-estadistica {
+            gap: 10px;
+            padding: 13px 10px;
+        }
+
+        .admin-estadistica-icono {
+            flex-basis: 40px;
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+        }
+
+        .admin-estadistica-info strong {
+            font-size: 22px;
+        }
+
+        .admin-estadistica-info span {
+            font-size: 10px;
+        }
+
+        .admin-tarjetas {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .admin-tarjeta {
+            min-height: auto;
+            padding: 18px 15px;
+        }
+
+            .admin-tarjeta p {
+                min-height: auto;
+            }
+
+        .admin-franja {
+            padding: 22px;
+            background-position: center;
+        }
+
+            .admin-franja h3 {
+                font-size: 20px;
+            }
+    }
+
+    @@media (max-width: 360px) {
+        .admin-estadisticas {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .admin-dashboard *,
+        .admin-dashboard *::before,
+        .admin-dashboard *::after {
+            transition-duration: .01ms !important;
+            animation-duration: .01ms !important;
+        }
+    }
+</style>
+
+<div class="admin-dashboard">
+
+    <!-- PORTADA -->
+
+    <section class="admin-hero">
+        <div class="admin-hero-contenido">
+
+            <span class="admin-hero-etiqueta">
+                🛡️ ÁREA DE ADMINISTRACIÓN
+            </span>
+
+            <h1>Bienvenido al panel, administrador</h1>
+
+            <div class="admin-hero-decoracion">
+                <span></span>
+                🌿
+                <span></span>
+            </div>
+
+            <p>
+                Administra tu plataforma Explora Destinos desde un solo lugar.
+                Controla usuarios, destinos, solicitudes de visitas y pagos.
+            </p>
+
+            <a asp-controller="Destinos"
+               asp-action="Index"
+               class="admin-hero-boton">
+                Administrar destinos
+                <span>→</span>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- ESTADÍSTICAS -->
+
+    <section>
+
+        <div class="admin-seccion-encabezado">
+            <h2>Resumen de la plataforma</h2>
+            <p>Información actualizada de los registros de tu sistema</p>
+        </div>
+
+        <div class="admin-estadisticas">
+
+            <article class="admin-estadistica">
+                <div class="admin-estadistica-icono">♧</div>
+                <div class="admin-estadistica-info">
+                    <span>Usuarios registrados</span>
+                    <strong>@(ViewBag.TotalUsuarios ?? 0)</strong>
+                    <small>Visitantes y personal</small>
+                </div>
+            </article>
+
+            <article class="admin-estadistica">
+                <div class="admin-estadistica-icono">▱</div>
+                <div class="admin-estadistica-info">
+                    <span>Destinos activos</span>
+                    <strong>@(ViewBag.DestinosActivos ?? 0)</strong>
+                    <small>De @(ViewBag.TotalDestinos ?? 0) destinos registrados</small>
+                </div>
+            </article>
+
+            <article class="admin-estadistica">
+                <div class="admin-estadistica-icono">▤</div>
+                <div class="admin-estadistica-info">
+                    <span>Solicitudes pendientes</span>
+                    <strong>@(ViewBag.SolicitudesPendientes ?? 0)</strong>
+                    <small>De @(ViewBag.TotalSolicitudes ?? 0) solicitudes</small>
+                </div>
+            </article>
+
+            <article class="admin-estadistica">
+                <div class="admin-estadistica-icono">＄</div>
+                <div class="admin-estadistica-info">
+                    <span>Pagos pendientes</span>
+                    <strong>@(ViewBag.PagosPendientes ?? 0)</strong>
+                    <small>De @(ViewBag.TotalPagos ?? 0) pagos registrados</small>
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- GESTIÓN DE LA PLATAFORMA -->
+
+    <section>
+
+        <div class="admin-seccion-encabezado">
+            <h2>Gestión de la plataforma</h2>
+            <p>Accesos principales para administrar Explora Destinos</p>
+        </div>
+
+        <div class="admin-tarjetas">
+
+            <!-- PAÍSES -->
+
+            <article class="admin-tarjeta">
+                <div class="admin-tarjeta-icono">◎</div>
+
+                <div class="admin-tarjeta-contenido">
+                    <h3>Países</h3>
+
+                    <p>
+                        Registra y administra los países, sus capitales
+                        y toda su información turística.
+                    </p>
+
+                    <span class="admin-tarjeta-detalle">
+                        @(ViewBag.TotalPaises ?? 0) países registrados
+                    </span>
+
+                    <a asp-controller="Paises" asp-action="Index">
+                        Administrar países <span>→</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- CATEGORÍAS -->
+
+            <article class="admin-tarjeta">
+                <div class="admin-tarjeta-icono">◇</div>
+
+                <div class="admin-tarjeta-contenido">
+                    <h3>Categorías</h3>
+
+                    <p>
+                        Organiza los lugares por tipos de experiencias
+                        y actividades turísticas.
+                    </p>
+
+                    <span class="admin-tarjeta-detalle">
+                        @(ViewBag.TotalCategorias ?? 0) categorías registradas
+                    </span>
+
+                    <a asp-controller="Categorias" asp-action="Index">
+                        Administrar categorías <span>→</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- DESTINOS -->
+
+            <article class="admin-tarjeta">
+                <div class="admin-tarjeta-icono">▱</div>
+
+                <div class="admin-tarjeta-contenido">
+                    <h3>Destinos</h3>
+
+                    <p>
+                        Gestiona destinos, fotografías, ubicaciones
+                        y descripciones de los lugares.
+                    </p>
+
+                    <span class="admin-tarjeta-detalle">
+                        @(ViewBag.TotalDestinos ?? 0) destinos registrados
+                    </span>
+
+                    <a asp-controller="Destinos" asp-action="Index">
+                        Administrar destinos <span>→</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- USUARIOS -->
+
+            <article class="admin-tarjeta">
+                <div class="admin-tarjeta-icono">♧</div>
+
+                <div class="admin-tarjeta-contenido">
+                    <h3>Usuarios</h3>
+
+                    <p>
+                        Consulta las cuentas registradas y administra
+                        los permisos de la plataforma.
+                    </p>
+
+                    <span class="admin-tarjeta-detalle">
+                        @(ViewBag.TotalUsuarios ?? 0) usuarios registrados
+                    </span>
+
+                    <a asp-controller="Admin" asp-action="Usuarios">
+                        Administrar usuarios <span>→</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- SOLICITUDES -->
+
+            <article class="admin-tarjeta">
+                <div class="admin-tarjeta-icono">▤</div>
+
+                <div class="admin-tarjeta-contenido">
+                    <h3>Solicitudes de visita</h3>
+
+                    <p>
+                        Revisa las solicitudes de los visitantes,
+                        consulta sus datos y gestiona su aprobación.
+                    </p>
+
+                    <span class="admin-tarjeta-detalle">
+                        @(ViewBag.SolicitudesPendientes ?? 0) pendientes de revisión
+                    </span>
+
+                    <a asp-controller="SolicitudesVisita" asp-action="Index">
+                        Gestionar solicitudes <span>→</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- PAGOS -->
+
+            <article class="admin-tarjeta">
+                <div class="admin-tarjeta-icono">＄</div>
+
+                <div class="admin-tarjeta-contenido">
+                    <h3>Pagos</h3>
+
+                    <p>
+                        Consulta los pagos registrados, revisa los comprobantes
+                        y actualiza el estado de cada pago.
+                    </p>
+
+                    <span class="admin-tarjeta-detalle">
+                        @(ViewBag.PagosPendientes ?? 0) pendientes de revisión
+                    </span>
+
+                    <a asp-controller="Pagos" asp-action="Index">
+                        Gestionar pagos <span>→</span>
+                    </a>
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- BANNER INFERIOR -->
+
+    <section class="admin-franja">
+        <div class="admin-franja-contenido">
+
+            <h3>Tu próxima historia comienza aquí.</h3>
+
+            <p>
+                Sigue organizando destinos y descubre nuevas experiencias
+                para compartir con los visitantes.
+            </p>
+
+        </div>
+    </section>
+
+</div>

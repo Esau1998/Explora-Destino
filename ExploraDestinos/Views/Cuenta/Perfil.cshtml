@@ -1,0 +1,641 @@
+﻿@model ExploraDestinos.Controllers.PerfilViewModel
+
+@using Microsoft.AspNetCore.Identity
+@using ExploraDestinos.Models
+
+@inject UserManager<Usuario> UserManager
+
+@{
+    ViewData["Title"] = "Mi perfil";
+    Layout = "_Layout";
+
+    var esAdministrador = User.IsInRole("Administrador");
+    var tipoCuenta = esAdministrador ? "Administrador" : "Visitante";
+}
+
+<style>
+    .perfil-pagina {
+        --verde: #174c40;
+        --oscuro: #103a32;
+        --menta: #dceee5;
+        padding: 55px 20px 80px;
+        min-height: 75vh;
+        background: linear-gradient(135deg, #f7f9f5, #edf5ef);
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    .perfil-contenedor {
+        max-width: 950px;
+        margin: auto;
+    }
+
+    .perfil-encabezado {
+        margin-bottom: 30px;
+    }
+
+    .perfil-etiqueta {
+        display: inline-block;
+        padding: 8px 14px;
+        border-radius: 30px;
+        background: var(--menta);
+        color: var(--verde);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+    }
+
+    .perfil-encabezado h1 {
+        margin: 18px 0 10px;
+        color: var(--oscuro);
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: clamp(32px, 5vw, 43px);
+    }
+
+    .perfil-encabezado p {
+        color: #718078;
+        font-size: 14px;
+    }
+
+    .perfil-tarjeta {
+        overflow: hidden;
+        border: 1px solid #e7eee8;
+        border-radius: 24px;
+        background: white;
+        box-shadow: 0 15px 45px rgba(16, 58, 50, .07);
+    }
+
+    .perfil-portada {
+        position: relative;
+        min-height: 220px;
+        display: flex;
+        align-items: center;
+        padding: 35px;
+        overflow: hidden;
+        background: linear-gradient(115deg, #103a32, #236a54);
+        background-size: cover;
+        background-position: center;
+    }
+
+        .perfil-portada::before {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            right: 8%;
+            top: -170px;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 50%;
+        }
+
+    .perfil-portada-contenido {
+        position: relative;
+        z-index: 1;
+        color: white;
+    }
+
+        .perfil-portada-contenido span {
+            color: #b8ddc9;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .perfil-portada-contenido h2 {
+            margin: 12px 0 0;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 29px;
+        }
+
+    .perfil-cuerpo {
+        padding: 35px;
+    }
+
+    .perfil-identidad {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 30px;
+        padding-bottom: 27px;
+        border-bottom: 1px solid #edf1ed;
+    }
+
+    .perfil-avatar {
+        width: 95px;
+        height: 95px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border: 4px solid white;
+        border-radius: 25px;
+        background: var(--menta);
+        color: var(--verde);
+        font-size: 36px;
+        box-shadow: 0 4px 15px rgba(16, 58, 50, .12);
+    }
+
+        .perfil-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .perfil-identidad h3 {
+        margin: 0 0 7px;
+        color: var(--oscuro);
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .perfil-identidad p {
+        margin: 0;
+        color: #849188;
+        font-size: 12px;
+    }
+
+    .perfil-rol {
+        display: inline-block;
+        margin-top: 9px;
+        padding: 6px 12px;
+        border-radius: 20px;
+        background: var(--menta);
+        color: var(--verde);
+        font-size: 10px;
+        font-weight: 800;
+    }
+
+    .perfil-subtitulo {
+        margin-bottom: 20px;
+        color: var(--oscuro);
+        font-size: 15px;
+        font-weight: 800;
+    }
+
+    .perfil-datos {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .perfil-dato {
+        padding: 21px;
+        border: 1px solid #e9efe9;
+        border-radius: 15px;
+        background: #fbfcfa;
+    }
+
+        .perfil-dato span {
+            display: block;
+            margin-bottom: 9px;
+            color: #89968d;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .perfil-dato strong {
+            display: block;
+            overflow-wrap: anywhere;
+            color: var(--verde);
+            font-size: 14px;
+        }
+
+    .perfil-estado {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin-top: 23px;
+        padding: 9px 13px;
+        border-radius: 30px;
+        background: #eaf6ee;
+        color: #31734b;
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+        .perfil-estado::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #48a96a;
+        }
+
+    .perfil-ediciones {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 30px;
+    }
+
+    .perfil-edicion {
+        padding: 22px;
+        border: 1px solid #e7eee8;
+        border-radius: 17px;
+        background: #fbfcfa;
+    }
+
+        .perfil-edicion h4 {
+            margin: 0 0 8px;
+            color: var(--oscuro);
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .perfil-edicion p {
+            margin: 0 0 16px;
+            color: #849188;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+    .perfil-archivo {
+        display: block;
+        width: 100%;
+        margin-bottom: 14px;
+        padding: 10px;
+        border: 1px dashed #b9cfc1;
+        border-radius: 10px;
+        background: white;
+        color: #60766a;
+        font-size: 11px;
+    }
+
+        .perfil-archivo::file-selector-button {
+            margin-right: 9px;
+            padding: 8px 11px;
+            border: none;
+            border-radius: 7px;
+            background: var(--menta);
+            color: var(--verde);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+    .perfil-boton {
+        width: 100%;
+        padding: 12px 16px;
+        border: none;
+        border-radius: 25px;
+        background: var(--verde);
+        color: white;
+        font-size: 11px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: .2s ease;
+    }
+
+        .perfil-boton:hover {
+            background: var(--oscuro);
+            transform: translateY(-2px);
+        }
+
+    .perfil-mensaje {
+        margin-bottom: 20px;
+        padding: 13px 16px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+        .perfil-mensaje.exito {
+            background: #eaf6ee;
+            color: #31734b;
+        }
+
+        .perfil-mensaje.error {
+            background: #fff0ed;
+            color: #a33d32;
+        }
+
+    .perfil-nota {
+        margin-top: 18px;
+        color: #89968d;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .perfil-formulario {
+        margin-top: 30px;
+        padding: 25px;
+        border: 1px solid #e7eee8;
+        border-radius: 17px;
+        background: #fbfcfa;
+    }
+
+    .perfil-campo {
+        margin-bottom: 19px;
+    }
+
+        .perfil-campo label {
+            display: block;
+            margin-bottom: 8px;
+            color: #53685b;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .perfil-campo input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #dce7de;
+            border-radius: 10px;
+            outline: none;
+            background: white;
+            color: var(--oscuro);
+            font-family: inherit;
+            font-size: 13px;
+            transition: .2s ease;
+        }
+
+            .perfil-campo input:focus {
+                border-color: #39866a;
+                box-shadow: 0 0 0 3px rgba(57,134,106,.10);
+            }
+
+    .perfil-validacion {
+        display: block;
+        margin-top: 6px;
+        color: #b64035;
+        font-size: 11px;
+    }
+
+    .perfil-acciones {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-top: 30px;
+        padding-top: 25px;
+        border-top: 1px solid #edf1ed;
+    }
+
+    .perfil-volver {
+        color: var(--verde);
+        font-size: 12px;
+        font-weight: 800;
+        text-decoration: none;
+    }
+
+    .perfil-explorar {
+        display: inline-block;
+        padding: 13px 21px;
+        border-radius: 30px;
+        background: var(--verde);
+        color: white;
+        font-size: 11px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: .25s ease;
+    }
+
+        .perfil-explorar:hover {
+            transform: translateY(-2px);
+            background: var(--oscuro);
+            color: white;
+        }
+
+    @@media (max-width: 650px) {
+        .perfil-pagina {
+            padding: 35px 14px 55px;
+        }
+
+        .perfil-cuerpo {
+            padding: 23px 18px;
+        }
+
+        .perfil-ediciones,
+        .perfil-datos {
+            grid-template-columns: 1fr;
+        }
+
+        .perfil-portada {
+            min-height: 170px;
+            padding: 25px;
+        }
+
+        .perfil-portada-contenido h2 {
+            font-size: 23px;
+        }
+
+        .perfil-acciones {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .perfil-explorar {
+            text-align: center;
+        }
+    }
+</style>
+
+<section class="perfil-pagina">
+    <div class="perfil-contenedor">
+
+        <div class="perfil-encabezado">
+            <span class="perfil-etiqueta">MI ESPACIO PERSONAL</span>
+            <h1>Mi perfil</h1>
+            <p>Administra tu información y personaliza tu espacio en Explora Destinos.</p>
+        </div>
+
+        <div class="perfil-tarjeta">
+
+            <div class="perfil-portada"
+                 style="@(string.IsNullOrWhiteSpace(Model.FotoPortadaUrl) ? "" : $"background-image: linear-gradient(90deg, rgba(16,58,50,.65), rgba(16,58,50,.20)), url('{Model.FotoPortadaUrl}');")">
+
+                <div class="perfil-portada-contenido">
+                    <span>BIENVENIDO A EXPLORA DESTINOS</span>
+                    <h2>Tu próxima aventura comienza aquí.</h2>
+                </div>
+            </div>
+
+            <div class="perfil-cuerpo">
+
+                @if (TempData["MensajePerfil"] != null)
+                {
+                    <div class="perfil-mensaje exito">
+                        @TempData["MensajePerfil"]
+                    </div>
+                }
+
+                @if (TempData["ErrorPerfil"] != null)
+                {
+                    <div class="perfil-mensaje error">
+                        @TempData["ErrorPerfil"]
+                    </div>
+                }
+
+                <div asp-validation-summary="All" class="perfil-mensaje error"></div>
+
+                <div class="perfil-identidad">
+                    <div class="perfil-avatar">
+                        @if (!string.IsNullOrWhiteSpace(Model.FotoPerfilUrl))
+                        {
+                            <img src="@Model.FotoPerfilUrl" alt="Foto de perfil" />
+                        }
+                        else
+                        {
+                            <span>👤</span>
+                        }
+                    </div>
+
+                    <div>
+                        <h3>@Model.NombreCompleto</h3>
+                        <p>@Model.Correo</p>
+                        <span class="perfil-rol">@tipoCuenta</span>
+                    </div>
+                </div>
+
+                <h4 class="perfil-subtitulo">Información de mi cuenta</h4>
+
+                <div class="perfil-datos">
+                    <div class="perfil-dato">
+                        <span>Nombre completo</span>
+                        <strong>@Model.NombreCompleto</strong>
+                    </div>
+
+                    <div class="perfil-dato">
+                        <span>Correo electrónico</span>
+                        <strong>@Model.Correo</strong>
+                    </div>
+
+                    <div class="perfil-dato">
+                        <span>Fecha de registro</span>
+                        <strong>@Model.FechaRegistro.ToString("dd/MM/yyyy")</strong>
+                    </div>
+
+                    <div class="perfil-dato">
+                        <span>Tipo de cuenta</span>
+                        <strong>@tipoCuenta</strong>
+                    </div>
+                </div>
+
+                <div class="perfil-estado">
+                    Cuenta activa
+                </div>
+
+                <!-- EDITAR INFORMACIÓN PERSONAL -->
+
+                <h4 class="perfil-subtitulo" style="margin-top: 35px;">
+                    Editar información personal
+                </h4>
+
+                <form asp-controller="Cuenta"
+                      asp-action="EditarPerfil"
+                      method="post"
+                      class="perfil-formulario">
+
+                    @Html.AntiForgeryToken()
+
+                    <div class="perfil-campo">
+                        <label asp-for="NombreCompleto">Nombre completo</label>
+                        <input asp-for="NombreCompleto"
+                               type="text"
+                               maxlength="150"
+                               placeholder="Escribe tu nombre completo" />
+                        <span asp-validation-for="NombreCompleto"
+                              class="perfil-validacion"></span>
+                    </div>
+
+                    <div class="perfil-campo">
+                        <label asp-for="Correo">Correo electrónico</label>
+                        <input asp-for="Correo"
+                               type="email"
+                               maxlength="256"
+                               placeholder="ejemplo@correo.com" />
+                        <span asp-validation-for="Correo"
+                              class="perfil-validacion"></span>
+                    </div>
+
+                    <button type="submit" class="perfil-boton">
+                        Guardar cambios
+                    </button>
+                </form>
+
+                <!-- FOTOGRAFÍAS -->
+
+                <h4 class="perfil-subtitulo" style="margin-top: 35px;">
+                    Personaliza tu perfil
+                </h4>
+
+                <div class="perfil-ediciones">
+
+                    <div class="perfil-edicion">
+                        <h4>📷 Foto de perfil</h4>
+                        <p>Selecciona una imagen para identificar tu cuenta.</p>
+
+                        <form asp-controller="Cuenta"
+                              asp-action="ActualizarFotoPerfil"
+                              method="post"
+                              enctype="multipart/form-data">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="file"
+                                   name="archivo"
+                                   class="perfil-archivo"
+                                   accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                                   required />
+
+                            <button type="submit" class="perfil-boton">
+                                Actualizar foto de perfil
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="perfil-edicion">
+                        <h4>🖼️ Foto de portada</h4>
+                        <p>Elige una imagen para personalizar la parte superior de tu perfil.</p>
+
+                        <form asp-controller="Cuenta"
+                              asp-action="ActualizarFotoPortada"
+                              method="post"
+                              enctype="multipart/form-data">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="file"
+                                   name="archivo"
+                                   class="perfil-archivo"
+                                   accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                                   required />
+
+                            <button type="submit" class="perfil-boton">
+                                Actualizar foto de portada
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+
+                <p class="perfil-nota">
+                    Formatos permitidos: JPG, JPEG, PNG y WEBP.
+                    Tamaño máximo: 5 MB por imagen.
+                </p>
+
+                <div class="perfil-acciones">
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="perfil-volver">
+                        ← Volver al inicio
+                    </a>
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       asp-fragment="catalogo"
+                       class="perfil-explorar">
+                        Explorar destinos →
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

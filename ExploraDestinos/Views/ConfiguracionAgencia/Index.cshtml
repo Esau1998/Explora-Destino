@@ -1,0 +1,543 @@
+﻿@model ExploraDestinos.Models.ConfiguracionAgencia
+
+@{
+    ViewData["Title"] = "Configuración de agencia";
+    Layout = "_Layout";
+}
+
+<style>
+    .configuracion-pagina {
+        --verde: #176b52;
+        --verde-oscuro: #104b3b;
+        --verde-claro: #e9f4ee;
+        min-height: 100vh;
+        padding: 45px 18px 65px;
+        background: linear-gradient(rgba(8, 43, 35, .70), rgba(8, 43, 35, .76)), url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85') center/cover fixed;
+    }
+
+    .configuracion-contenedor {
+        max-width: 920px;
+        margin: auto;
+    }
+
+    .configuracion-encabezado {
+        color: white;
+        margin-bottom: 25px;
+    }
+
+        .configuracion-encabezado h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(30px, 4vw, 43px);
+            margin: 0 0 8px;
+            font-weight: 700;
+        }
+
+        .configuracion-encabezado p {
+            font-size: 14px;
+            margin: 0;
+            opacity: .93;
+        }
+
+    .configuracion-tarjeta {
+        background: rgba(255, 255, 255, .97);
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 15px 45px rgba(0, 0, 0, .20);
+    }
+
+    .configuracion-intro {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 0 18px;
+        margin-bottom: 18px;
+        border-bottom: 1px solid #e3eee7;
+    }
+
+        .configuracion-intro .icono {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            background: var(--verde-claro);
+            color: var(--verde);
+            border-radius: 13px;
+            font-size: 21px;
+        }
+
+        .configuracion-intro h2 {
+            font-size: 17px;
+            color: var(--verde-oscuro);
+            margin: 0 0 3px;
+        }
+
+        .configuracion-intro p {
+            font-size: 12px;
+            color: #718078;
+            margin: 0;
+        }
+
+    .configuracion-seccion {
+        border: 1px solid #e1ebe5;
+        border-radius: 13px;
+        margin-bottom: 12px;
+        overflow: hidden;
+        background: white;
+        transition: box-shadow .25s ease, border-color .25s ease;
+    }
+
+        .configuracion-seccion[open] {
+            border-color: #b8d8c8;
+            box-shadow: 0 5px 16px rgba(23, 107, 82, .07);
+        }
+
+        .configuracion-seccion summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 17px 19px;
+            color: var(--verde-oscuro);
+            font-weight: 700;
+            font-size: 14px;
+            background: #fbfdfb;
+            user-select: none;
+        }
+
+            .configuracion-seccion summary::-webkit-details-marker {
+                display: none;
+            }
+
+    .seccion-titulo {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+    }
+
+    .seccion-icono {
+        width: 35px;
+        height: 35px;
+        display: grid;
+        place-items: center;
+        background: var(--verde-claro);
+        border-radius: 10px;
+        font-size: 17px;
+    }
+
+    .flecha {
+        font-size: 17px;
+        transition: transform .25s ease;
+        color: var(--verde);
+    }
+
+    .configuracion-seccion[open] .flecha {
+        transform: rotate(180deg);
+    }
+
+    .seccion-contenido {
+        padding: 20px;
+        border-top: 1px solid #edf2ee;
+        animation: aparecer .25s ease;
+    }
+
+    @@keyframes aparecer {
+        from {
+            opacity: 0;
+            transform: translateY(-5px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .campos-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .campo {
+        min-width: 0;
+    }
+
+        .campo.completo {
+            grid-column: 1 / -1;
+        }
+
+        .campo label {
+            display: block;
+            color: #234b3d;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .campo input,
+        .campo textarea {
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #d8e5dc;
+            border-radius: 9px;
+            padding: 11px 12px;
+            font-family: inherit;
+            font-size: 13px;
+            color: #28483d;
+            background: #fff;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .campo input {
+            height: 42px;
+        }
+
+        .campo textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+            .campo input:focus,
+            .campo textarea:focus {
+                border-color: #54a887;
+                box-shadow: 0 0 0 3px rgba(23, 107, 82, .10);
+            }
+
+        .campo small {
+            display: block;
+            margin-top: 5px;
+            font-size: 11px;
+            color: #819087;
+        }
+
+    .texto-error {
+        display: block;
+        color: #c0392b;
+        font-size: 11px;
+        margin-top: 4px;
+    }
+
+    .resumen-error {
+        color: #b42318;
+        background: #fff0ee;
+        border-radius: 9px;
+        padding: 10px 13px;
+        margin-bottom: 15px;
+        font-size: 12px;
+    }
+
+    .mensaje-exito {
+        background: #e9f7ef;
+        color: #176b52;
+        border: 1px solid #c9e8d5;
+        padding: 12px 15px;
+        border-radius: 10px;
+        font-size: 13px;
+        margin-bottom: 17px;
+    }
+
+    .configuracion-acciones {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-top: 20px;
+        padding-top: 18px;
+        border-top: 1px solid #e7eee9;
+    }
+
+    .btn-config {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 20px;
+        border-radius: 9px;
+        text-decoration: none;
+        border: none;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all .2s ease;
+    }
+
+    .btn-volver {
+        color: #426052;
+        background: #edf3ef;
+    }
+
+        .btn-volver:hover {
+            background: #dfece4;
+            transform: translateY(-2px);
+        }
+
+    .btn-guardar {
+        color: white;
+        background: linear-gradient(135deg, #176b52, #104b3b);
+        box-shadow: 0 5px 13px rgba(16, 75, 59, .20);
+    }
+
+        .btn-guardar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(16, 75, 59, .27);
+        }
+
+    @@media (max-width: 650px) {
+        .configuracion-pagina {
+            padding: 28px 12px 40px;
+            background-attachment: scroll;
+        }
+
+        .configuracion-tarjeta {
+            padding: 17px;
+            border-radius: 15px;
+        }
+
+        .campos-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .campo.completo {
+            grid-column: auto;
+        }
+
+        .seccion-contenido {
+            padding: 15px;
+        }
+
+        .configuracion-acciones {
+            flex-direction: column-reverse;
+            align-items: stretch;
+        }
+
+        .btn-config {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .configuracion-seccion,
+        .flecha,
+        .btn-config {
+            transition: none;
+        }
+
+        .seccion-contenido {
+            animation: none;
+        }
+    }
+</style>
+
+<div class="configuracion-pagina">
+    <div class="configuracion-contenedor">
+
+        <div class="configuracion-encabezado">
+            <h1>Configuración de agencia</h1>
+            <p>Personaliza la información y los medios de contacto de tu agencia turística.</p>
+        </div>
+
+        <div class="configuracion-tarjeta">
+
+            <div class="configuracion-intro">
+                <div class="icono">⚙️</div>
+                <div>
+                    <h2>Panel de personalización</h2>
+                    <p>Administra la información pública de tu agencia.</p>
+                </div>
+            </div>
+
+            @if (TempData["Mensaje"] != null)
+            {
+                <div class="mensaje-exito">
+                    ✓ @TempData["Mensaje"]
+                </div>
+            }
+
+            <form asp-controller="ConfiguracionAgencia"
+                  asp-action="Index"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="Id" />
+
+                <div asp-validation-summary="ModelOnly" class="resumen-error"></div>
+
+                <!-- IDENTIDAD -->
+                <details class="configuracion-seccion" open>
+                    <summary>
+                        <span class="seccion-titulo">
+                            <span class="seccion-icono">🏢</span>
+                            Identidad de la agencia
+                        </span>
+                        <span class="flecha">⌄</span>
+                    </summary>
+
+                    <div class="seccion-contenido">
+                        <div class="campos-grid">
+
+                            <div class="campo">
+                                <label asp-for="NombreAgencia">Nombre de la agencia *</label>
+                                <input asp-for="NombreAgencia" placeholder="Nombre de tu agencia" />
+                                <span asp-validation-for="NombreAgencia" class="texto-error"></span>
+                            </div>
+
+                            <div class="campo">
+                                <label asp-for="Eslogan">Eslogan</label>
+                                <input asp-for="Eslogan" placeholder="Descubre lugares, vive experiencias." />
+                                <span asp-validation-for="Eslogan" class="texto-error"></span>
+                            </div>
+
+                            <div class="campo completo">
+                                <label asp-for="Descripcion">Descripción de la agencia</label>
+                                <textarea asp-for="Descripcion" placeholder="Describe los servicios y experiencias que ofrece tu agencia."></textarea>
+                                <span asp-validation-for="Descripcion" class="texto-error"></span>
+                            </div>
+
+                            <div class="campo completo">
+                                <label asp-for="LogoUrl">Enlace del logo</label>
+                                <input asp-for="LogoUrl" placeholder="https://ejemplo.com/logo.png" />
+                                <small>Introduce la dirección web de la imagen del logo.</small>
+                                <span asp-validation-for="LogoUrl" class="texto-error"></span>
+                            </div>
+
+                        </div>
+                    </div>
+                </details>
+
+                <!-- CONTACTO -->
+                <details class="configuracion-seccion">
+                    <summary>
+                        <span class="seccion-titulo">
+                            <span class="seccion-icono">📞</span>
+                            Información de contacto
+                        </span>
+                        <span class="flecha">⌄</span>
+                    </summary>
+
+                    <div class="seccion-contenido">
+                        <div class="campos-grid">
+
+                            <div class="campo">
+                                <label asp-for="Telefono">Teléfono</label>
+                                <input asp-for="Telefono" placeholder="Ej. 2222-2222" />
+                                <span asp-validation-for="Telefono" class="texto-error"></span>
+                            </div>
+
+                            <div class="campo">
+                                <label asp-for="WhatsApp">WhatsApp</label>
+                                <input asp-for="WhatsApp" placeholder="Ej. 50370000000" />
+                                <span asp-validation-for="WhatsApp" class="texto-error"></span>
+                            </div>
+
+                            <div class="campo">
+                                <label asp-for="Correo">Correo electrónico</label>
+                                <input asp-for="Correo" placeholder="contacto@tuagencia.com" />
+                                <span asp-validation-for="Correo" class="texto-error"></span>
+                            </div>
+
+                            <div class="campo">
+                                <label asp-for="SitioWeb">Sitio web</label>
+                                <input asp-for="SitioWeb" placeholder="https://www.tuagencia.com" />
+                                <span asp-validation-for="SitioWeb" class="texto-error"></span>
+                            </div>
+
+                            <div class="campo completo">
+                                <label asp-for="Direccion">Dirección física</label>
+                                <input asp-for="Direccion" placeholder="Dirección de las oficinas de la agencia" />
+                                <span asp-validation-for="Direccion" class="texto-error"></span>
+                            </div>
+
+                            <div class="campo completo">
+                                <label asp-for="HorarioAtencion">Horario de atención</label>
+                                <input asp-for="HorarioAtencion" placeholder="Lunes a viernes, 8:00 a. m. - 5:00 p. m." />
+                                <span asp-validation-for="HorarioAtencion" class="texto-error"></span>
+                            </div>
+
+                        </div>
+                    </div>
+                </details>
+
+                <!-- REDES SOCIALES -->
+                <details class="configuracion-seccion">
+                    <summary>
+                        <span class="seccion-titulo">
+                            <span class="seccion-icono">🌐</span>
+                            Redes sociales
+                        </span>
+                        <span class="flecha">⌄</span>
+                    </summary>
+
+                    <div class="seccion-contenido">
+                        <div class="campos-grid">
+
+                            <div class="campo">
+                                <label asp-for="FacebookUrl">Facebook</label>
+                                <input asp-for="FacebookUrl" placeholder="https://www.facebook.com/tuagencia" />
+                                <span asp-validation-for="FacebookUrl" class="texto-error"></span>
+                            </div>
+
+                            <div class="campo">
+                                <label asp-for="InstagramUrl">Instagram</label>
+                                <input asp-for="InstagramUrl" placeholder="https://www.instagram.com/tuagencia" />
+                                <span asp-validation-for="InstagramUrl" class="texto-error"></span>
+                            </div>
+
+                            <div class="campo completo">
+                                <label asp-for="TikTokUrl">TikTok</label>
+                                <input asp-for="TikTokUrl" placeholder="https://www.tiktok.com/@@tuagencia" />
+                                <span asp-validation-for="TikTokUrl" class="texto-error"></span>
+                            </div>
+
+                        </div>
+                    </div>
+                </details>
+
+                <!-- UBICACIÓN -->
+                <details class="configuracion-seccion">
+                    <summary>
+                        <span class="seccion-titulo">
+                            <span class="seccion-icono">📍</span>
+                            Ubicación de la agencia
+                        </span>
+                        <span class="flecha">⌄</span>
+                    </summary>
+
+                    <div class="seccion-contenido">
+                        <div class="campos-grid">
+                            <div class="campo completo">
+                                <label asp-for="MapaUrl">Enlace de Google Maps</label>
+                                <input asp-for="MapaUrl" placeholder="https://maps.google.com/..." />
+                                <small>Pega el enlace para que los visitantes puedan encontrar tu agencia.</small>
+                                <span asp-validation-for="MapaUrl" class="texto-error"></span>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <div class="configuracion-acciones">
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="btn-config btn-volver">
+                        ← Volver al inicio
+                    </a>
+
+                    <button type="submit" class="btn-config btn-guardar">
+                        💾 Guardar configuración
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

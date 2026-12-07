@@ -1,0 +1,462 @@
+﻿@model IEnumerable<ExploraDestinos.Models.Categoria>
+
+@{
+    ViewData["Title"] = "Categorías";
+    Layout = "_Layout";
+
+    var categorias = Model ?? Enumerable.Empty<ExploraDestinos.Models.Categoria>();
+    var totalCategorias = categorias.Count();
+    var activas = categorias.Count(c => c.Activo);
+    var inactivas = totalCategorias - activas;
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    .categorias-pagina {
+        min-height: 100vh;
+        padding: 40px 25px 60px;
+        background: linear-gradient(135deg, rgba(240,248,242,.94), rgba(230,241,234,.88)), url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        font-family: 'DM Sans', sans-serif;
+        color: #263b32;
+    }
+
+    .categorias-contenedor {
+        max-width: 1150px;
+        margin: auto;
+        animation: aparecer .6s ease;
+    }
+
+    .categorias-inicio {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 17px;
+        border-radius: 30px;
+        color: #176b52;
+        background: rgba(255,255,255,.85);
+        text-decoration: none;
+        font-weight: 700;
+        box-shadow: 0 5px 18px rgba(20,70,50,.08);
+        transition: all .25s ease;
+        margin-bottom: 25px;
+    }
+
+        .categorias-inicio:hover {
+            background: #176b52;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+    .categorias-encabezado {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 28px;
+    }
+
+        .categorias-encabezado h1 {
+            color: #104b3b;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 2.7rem);
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .categorias-encabezado p {
+            color: #64766b;
+            margin: 0;
+        }
+
+    .btn-nueva {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, #176b52, #104b3b);
+        color: white;
+        padding: 13px 22px;
+        border-radius: 11px;
+        text-decoration: none;
+        font-weight: 700;
+        box-shadow: 0 6px 16px rgba(23,107,82,.2);
+        transition: all .25s ease;
+    }
+
+        .btn-nueva:hover {
+            background: #104b3b;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(23,107,82,.25);
+        }
+
+    .categorias-estadisticas {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 17px;
+        margin-bottom: 25px;
+    }
+
+    .estadistica-card {
+        background: rgba(255,255,255,.93);
+        border: 1px solid rgba(255,255,255,.8);
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: 0 8px 25px rgba(20,55,40,.07);
+        transition: transform .25s ease;
+    }
+
+        .estadistica-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .estadistica-card span {
+            display: block;
+            color: #718075;
+            font-size: .9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .estadistica-card strong {
+            color: #176b52;
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+    .categorias-tabla {
+        background: rgba(255,255,255,.95);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255,255,255,.8);
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 12px 35px rgba(25,70,50,.09);
+        overflow-x: auto;
+    }
+
+    .tabla-titulo {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+
+        .tabla-titulo h3 {
+            color: #176b52;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin: 0;
+        }
+
+    .tabla-conteo {
+        color: #64766b;
+        font-size: .88rem;
+        font-weight: 600;
+    }
+
+    .categorias-tabla table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 700px;
+    }
+
+    .categorias-tabla th {
+        color: #176b52;
+        text-align: left;
+        padding: 16px 12px;
+        border-bottom: 2px solid #e5eee7;
+        font-size: .86rem;
+        text-transform: uppercase;
+        letter-spacing: .4px;
+    }
+
+    .categorias-tabla td {
+        padding: 17px 12px;
+        border-bottom: 1px solid #edf1ed;
+        vertical-align: middle;
+        color: #52665a;
+    }
+
+    .categorias-tabla tbody tr {
+        transition: background .2s ease;
+    }
+
+        .categorias-tabla tbody tr:hover {
+            background: #f5faf6;
+        }
+
+    .categoria-icono {
+        font-size: 27px;
+        width: 65px;
+    }
+
+    .categoria-nombre {
+        color: #304d3d;
+        font-weight: 700;
+    }
+
+    .categoria-descripcion {
+        max-width: 300px;
+        line-height: 1.5;
+    }
+
+    .estado-activo,
+    .estado-inactivo {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 30px;
+        font-size: .8rem;
+        font-weight: 700;
+    }
+
+    .estado-activo {
+        background: #e5f5e9;
+        color: #247346;
+    }
+
+    .estado-inactivo {
+        background: #f0f0f0;
+        color: #68736b;
+    }
+
+    .acciones {
+        white-space: nowrap;
+    }
+
+        .acciones a {
+            display: inline-block;
+            margin: 3px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: .85rem;
+            transition: all .2s ease;
+        }
+
+    .editar {
+        background: #e5f0eb;
+        color: #176b52;
+    }
+
+        .editar:hover {
+            background: #176b52;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .eliminar {
+        background: #fce9e6;
+        color: #a13c30;
+    }
+
+        .eliminar:hover {
+            background: #c64b43;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .categorias-vacias {
+        text-align: center;
+        padding: 60px 15px;
+        color: #64736b;
+    }
+
+        .categorias-vacias .vacio-icono {
+            display: block;
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+        }
+
+        .categorias-vacias strong {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: #176b52;
+            margin-bottom: 10px;
+        }
+
+    @@keyframes aparecer {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@media (max-width: 700px) {
+        .categorias-pagina {
+            padding: 25px 12px 45px;
+        }
+
+        .categorias-estadisticas {
+            grid-template-columns: 1fr;
+        }
+
+        .categorias-tabla {
+            padding: 17px;
+        }
+
+        .btn-nueva {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .categorias-contenedor {
+            animation: none;
+        }
+
+        .estadistica-card,
+        .categorias-inicio,
+        .btn-nueva,
+        .acciones a {
+            transition: none;
+        }
+    }
+</style>
+
+<div class="categorias-pagina">
+    <main class="categorias-contenedor">
+
+        <a asp-controller="Home" asp-action="Index" class="categorias-inicio">
+            ← Volver al inicio
+        </a>
+
+        <div class="categorias-encabezado">
+            <div>
+                <h1>Gestión de categorías</h1>
+                <p>Administra y organiza las categorías de los destinos turísticos.</p>
+            </div>
+
+            <a asp-controller="Categorias"
+               asp-action="Crear"
+               class="btn-nueva">
+                + Registrar categoría
+            </a>
+        </div>
+
+        <div class="categorias-estadisticas">
+
+            <div class="estadistica-card">
+                <span>Total de categorías</span>
+                <strong>@totalCategorias</strong>
+            </div>
+
+            <div class="estadistica-card">
+                <span>Categorías activas</span>
+                <strong>@activas</strong>
+            </div>
+
+            <div class="estadistica-card">
+                <span>Categorías inactivas</span>
+                <strong>@inactivas</strong>
+            </div>
+
+        </div>
+
+        <div class="categorias-tabla">
+
+            <div class="tabla-titulo">
+                <h3>📂 Categorías registradas</h3>
+                <span class="tabla-conteo">
+                    @totalCategorias registros
+                </span>
+            </div>
+
+            @if (categorias.Any())
+            {
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Icono</th>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var categoria in categorias)
+                        {
+                            <tr>
+                                <td class="categoria-icono">
+                                    @(categoria.Icono ?? "📍")
+                                </td>
+
+                                <td>
+                                    <span class="categoria-nombre">
+                                        @categoria.Nombre
+                                    </span>
+                                </td>
+
+                                <td class="categoria-descripcion">
+                                    @(string.IsNullOrWhiteSpace(categoria.Descripcion)
+                                        ? "Sin descripción"
+                                        : categoria.Descripcion)
+                                </td>
+
+                                <td>
+                                    @if (categoria.Activo)
+                                    {
+                                        <span class="estado-activo">Activa</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="estado-inactivo">Inactiva</span>
+                                    }
+                                </td>
+
+                                <td class="acciones">
+                                    <a asp-action="Editar"
+                                       asp-route-id="@categoria.Id"
+                                       class="editar">
+                                        Editar
+                                    </a>
+
+                                    <a asp-action="Eliminar"
+                                       asp-route-id="@categoria.Id"
+                                       class="eliminar">
+                                        Desactivar
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <div class="categorias-vacias">
+                    <span class="vacio-icono">📂</span>
+                    <strong>Todavía no hay categorías registradas</strong>
+                    Registra tu primera categoría para organizar los destinos.
+                    <div class="mt-4">
+                        <a asp-controller="Categorias"
+                           asp-action="Crear"
+                           class="btn-nueva">
+                            + Registrar primera categoría
+                        </a>
+                    </div>
+                </div>
+            }
+
+        </div>
+
+    </main>
+</div>

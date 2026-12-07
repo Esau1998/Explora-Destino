@@ -1,0 +1,385 @@
+﻿@model IEnumerable<ExploraDestinos.Models.Destino>
+
+@{
+    ViewData["Title"] = "Explorar destinos";
+
+    var categorias = ViewBag.Categorias as IEnumerable<ExploraDestinos.Models.Categoria>
+                     ?? Enumerable.Empty<ExploraDestinos.Models.Categoria>();
+
+    var destinos = Model ?? Enumerable.Empty<ExploraDestinos.Models.Destino>();
+}
+
+<style>
+    .explorar-page {
+        padding: 35px 5%;
+        color: #263b32;
+        min-height: 75vh;
+    }
+
+    .explorar-header {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+        .explorar-header h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            color: #244d3b;
+            margin-bottom: 12px;
+        }
+
+        .explorar-header p {
+            color: #718078;
+            font-size: 1.05rem;
+        }
+
+    .volver-inicio {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #47765b;
+        text-decoration: none;
+        font-weight: 700;
+        margin-bottom: 25px;
+    }
+
+        .volver-inicio:hover {
+            color: #244d3b;
+        }
+
+    .catalogo-controles {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    .buscador-destinos {
+        flex: 1;
+        min-width: 230px;
+        padding: 14px 18px;
+        border: 1px solid #dce7df;
+        border-radius: 12px;
+        outline: none;
+        font-size: 15px;
+        background: #fff;
+    }
+
+        .buscador-destinos:focus {
+            border-color: #548665;
+            box-shadow: 0 0 0 3px rgba(84, 134, 101, .12);
+        }
+
+    .filtro-categoria {
+        min-width: 210px;
+        padding: 14px 16px;
+        border: 1px solid #dce7df;
+        border-radius: 12px;
+        background: #fff;
+        color: #344d3e;
+        outline: none;
+    }
+
+    .contador-destinos {
+        color: #718078;
+        font-size: .95rem;
+        margin-bottom: 20px;
+    }
+
+    .destinos-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 25px;
+    }
+
+    .destino-card {
+        background: #fff;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid #e7eee9;
+        box-shadow: 0 7px 22px rgba(35, 70, 49, .07);
+        transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+        .destino-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 13px 28px rgba(35, 70, 49, .13);
+        }
+
+    .destino-imagen {
+        height: 195px;
+        width: 100%;
+        object-fit: cover;
+        display: block;
+        background: #edf3ee;
+    }
+
+    .destino-sin-imagen {
+        height: 195px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #edf3ee;
+        color: #789080;
+        font-size: 3rem;
+    }
+
+    .destino-info {
+        padding: 20px;
+    }
+
+    .destino-categoria {
+        display: inline-block;
+        background: #eaf3ec;
+        color: #47765b;
+        padding: 6px 11px;
+        border-radius: 30px;
+        font-size: .78rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .destino-info h3 {
+        color: #294b38;
+        font-size: 1.2rem;
+        font-weight: 800;
+        margin: 0 0 9px;
+    }
+
+    .destino-ciudad {
+        color: #78857d;
+        margin-bottom: 12px;
+        font-size: .92rem;
+    }
+
+    .destino-precio {
+        color: #47765b;
+        font-weight: 800;
+        margin-bottom: 16px;
+    }
+
+    .destino-boton {
+        display: block;
+        text-align: center;
+        padding: 11px;
+        border-radius: 10px;
+        background: #47765b;
+        color: white;
+        text-decoration: none;
+        font-weight: 700;
+        transition: background .2s;
+    }
+
+        .destino-boton:hover {
+            background: #31583f;
+            color: white;
+        }
+
+    .sin-resultados {
+        display: none;
+        text-align: center;
+        padding: 45px 20px;
+        color: #78857d;
+        background: #f5f8f5;
+        border-radius: 16px;
+        margin-top: 20px;
+    }
+
+    .sin-destinos {
+        text-align: center;
+        padding: 45px 20px;
+        color: #78857d;
+        background: #f5f8f5;
+        border-radius: 16px;
+    }
+
+    @@media (max-width: 600px) {
+        .explorar-page {
+            padding: 25px 4%;
+        }
+
+        .catalogo-controles {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .buscador-destinos,
+        .filtro-categoria {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="explorar-page">
+
+    <a asp-controller="Home" asp-action="Index" class="volver-inicio">
+        ← Volver al inicio
+    </a>
+
+    <div class="explorar-header">
+        <h1>Explora nuestros destinos</h1>
+        <p>Encuentra lugares increíbles y descubre tu próximo viaje.</p>
+    </div>
+
+    <div class="catalogo-controles">
+        <input type="text"
+               id="buscarDestino"
+               class="buscador-destinos"
+               placeholder="🔍 Buscar por destino o ciudad..." />
+
+        <select id="filtroCategoria" class="filtro-categoria">
+            <option value="">Todas las categorías</option>
+
+            @foreach (var categoria in categorias.Where(c => c.Activo).OrderBy(c => c.Nombre))
+            {
+                <option value="@categoria.Nombre">@categoria.Nombre</option>
+            }
+        </select>
+    </div>
+
+    <p class="contador-destinos">
+        Mostrando <strong id="cantidadDestinos">@destinos.Count()</strong> destinos
+    </p>
+
+    @if (destinos.Any())
+    {
+        <div class="destinos-grid" id="listaDestinos">
+
+            @foreach (var destino in destinos)
+            {
+                <article class="destino-card"
+                         data-nombre="@destino.Nombre"
+                         data-ciudad="@destino.Ciudad"
+                         data-categoria="@(destino.Categoria?.Nombre ?? "")">
+
+                    @if (!string.IsNullOrWhiteSpace(destino.ImagenUrl))
+                    {
+                        <img src="@destino.ImagenUrl"
+                             alt="@destino.Nombre"
+                             class="destino-imagen"
+                             loading="lazy" />
+                    }
+                    else
+                    {
+                        <div class="destino-sin-imagen">🌎</div>
+                    }
+
+                    <div class="destino-info">
+
+                        @if (destino.Categoria != null)
+                        {
+                            <span class="destino-categoria">
+                                @destino.Categoria.Nombre
+                            </span>
+                        }
+
+                        <h3>@destino.Nombre</h3>
+
+                        <p class="destino-ciudad">
+                            📍 @destino.Ciudad
+                            @if (destino.Pais != null)
+                            {
+                                <span>, @destino.Pais.Nombre</span>
+                            }
+                        </p>
+
+                        <p class="destino-precio">
+                            @if (destino.PrecioReferencial.HasValue)
+                            {
+                                <span>Desde $@destino.PrecioReferencial.Value.ToString("N2")</span>
+                            }
+                            else
+                            {
+                                <span>Precio por consultar</span>
+                            }
+                        </p>
+
+                        <a asp-controller="Home"
+                           asp-action="Detalle"
+                           asp-route-id="@destino.Id"
+                           class="destino-boton">
+                            Ver detalles →
+                        </a>
+
+                    </div>
+                </article>
+            }
+
+        </div>
+
+        <div class="sin-resultados" id="sinResultados">
+            <h3>No encontramos destinos</h3>
+            <p>Prueba con otro nombre o selecciona una categoría diferente.</p>
+        </div>
+    }
+    else
+    {
+        <div class="sin-destinos">
+            <h3>🌎 Todavía no hay destinos disponibles</h3>
+            <p>Pronto encontrarás nuevos lugares para explorar.</p>
+        </div>
+    }
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const buscador = document.getElementById("buscarDestino");
+        const filtro = document.getElementById("filtroCategoria");
+        const tarjetas = document.querySelectorAll(".destino-card");
+        const contador = document.getElementById("cantidadDestinos");
+        const mensaje = document.getElementById("sinResultados");
+
+        function normalizar(texto) {
+            return (texto || "")
+                .toString()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .toLowerCase()
+                .trim();
+        }
+
+        function filtrarDestinos() {
+
+            const busqueda = normalizar(buscador.value);
+            const categoriaSeleccionada = normalizar(filtro.value);
+
+            let encontrados = 0;
+
+            tarjetas.forEach(function (tarjeta) {
+
+                const nombre = normalizar(tarjeta.dataset.nombre);
+                const ciudad = normalizar(tarjeta.dataset.ciudad);
+                const categoria = normalizar(tarjeta.dataset.categoria);
+
+                const coincideBusqueda =
+                    nombre.includes(busqueda) || ciudad.includes(busqueda);
+
+                const coincideCategoria =
+                    categoriaSeleccionada === "" ||
+                    categoria === categoriaSeleccionada;
+
+                const mostrar = coincideBusqueda && coincideCategoria;
+
+                tarjeta.style.display = mostrar ? "" : "none";
+
+                if (mostrar) {
+                    encontrados++;
+                }
+            });
+
+            contador.textContent = encontrados;
+
+            if (mensaje) {
+                mensaje.style.display = encontrados === 0 ? "block" : "none";
+            }
+        }
+
+        buscador.addEventListener("input", filtrarDestinos);
+        filtro.addEventListener("change", filtrarDestinos);
+
+    });
+</script>

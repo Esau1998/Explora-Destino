@@ -1,0 +1,312 @@
+﻿@model ExploraDestinos.Models.Categoria
+
+@{
+    ViewData["Title"] = "Editar categoría";
+    Layout = "_Layout";
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+    .categoria-form-page {
+        min-height: 100vh;
+        padding: 35px 20px 55px;
+        font-family: 'DM Sans', sans-serif;
+        color: #234337;
+        background: linear-gradient(135deg, rgba(235, 246, 239, .94), rgba(255,255,255,.88)), url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85') center/cover fixed;
+    }
+
+    .categoria-form-container {
+        max-width: 850px;
+        margin: 0 auto;
+        animation: aparecerCategoria .6s ease;
+    }
+
+    .categoria-volver {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #176b52;
+        text-decoration: none;
+        font-weight: 700;
+        margin-bottom: 22px;
+        transition: .25s;
+    }
+
+        .categoria-volver:hover {
+            color: #104b3b;
+            transform: translateX(-4px);
+        }
+
+    .categoria-form-card {
+        background: rgba(255,255,255,.94);
+        border: 1px solid rgba(255,255,255,.8);
+        border-radius: 24px;
+        padding: 38px;
+        box-shadow: 0 18px 55px rgba(25, 75, 55, .13);
+        backdrop-filter: blur(12px);
+    }
+
+    .categoria-form-header {
+        text-align: center;
+        margin-bottom: 32px;
+    }
+
+    .categoria-icono-header {
+        width: 66px;
+        height: 66px;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 15px;
+        border-radius: 20px;
+        background: #e9f4ee;
+        font-size: 30px;
+    }
+
+    .categoria-form-header h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(27px, 4vw, 36px);
+        font-weight: 700;
+        color: #104b3b;
+        margin-bottom: 8px;
+    }
+
+    .categoria-form-header p {
+        color: #71877c;
+        margin: 0;
+    }
+
+    .categoria-form-label {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #315846;
+    }
+
+    .categoria-form-control {
+        width: 100%;
+        border: 1px solid #dce9e0;
+        border-radius: 12px;
+        padding: 13px 15px;
+        font-family: 'DM Sans', sans-serif;
+        color: #234337;
+        background: #fbfdfb;
+        transition: .25s;
+    }
+
+        .categoria-form-control:focus {
+            outline: none;
+            border-color: #39896c;
+            box-shadow: 0 0 0 4px rgba(57,137,108,.12);
+            background: white;
+        }
+
+    .categoria-form-group {
+        margin-bottom: 23px;
+    }
+
+    .categoria-validation {
+        color: #c0392b;
+        font-size: 13px;
+        display: block;
+        margin-top: 6px;
+    }
+
+    .categoria-info {
+        background: #f0f7f2;
+        border: 1px solid #dcece1;
+        padding: 13px 15px;
+        border-radius: 12px;
+        color: #537261;
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+
+    .categoria-switch {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: #f5faf6;
+        border: 1px solid #e0ece3;
+        padding: 15px;
+        border-radius: 13px;
+    }
+
+        .categoria-switch input {
+            width: 19px;
+            height: 19px;
+            accent-color: #176b52;
+            cursor: pointer;
+        }
+
+        .categoria-switch label {
+            font-weight: 600;
+            cursor: pointer;
+            margin: 0;
+        }
+
+    .categoria-form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+    }
+
+    .categoria-btn {
+        border: none;
+        border-radius: 12px;
+        padding: 12px 22px;
+        font-family: 'DM Sans', sans-serif;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: .25s;
+        cursor: pointer;
+    }
+
+        .categoria-btn:hover {
+            transform: translateY(-3px);
+        }
+
+    .categoria-btn-cancelar {
+        background: #edf2ee;
+        color: #496557;
+    }
+
+    .categoria-btn-guardar {
+        background: #176b52;
+        color: white;
+        box-shadow: 0 7px 17px rgba(23,107,82,.2);
+    }
+
+        .categoria-btn-guardar:hover {
+            background: #104b3b;
+            color: white;
+        }
+
+    @@keyframes aparecerCategoria {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@media (max-width: 600px) {
+        .categoria-form-card {
+            padding: 25px 18px;
+        }
+
+        .categoria-form-actions {
+            flex-direction: column;
+        }
+
+        .categoria-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="categoria-form-page">
+    <div class="categoria-form-container">
+
+        <a asp-controller="Home" asp-action="Index" class="categoria-volver">
+            ← Volver al inicio
+        </a>
+
+        <div class="categoria-form-card">
+
+            <div class="categoria-form-header">
+                <div class="categoria-icono-header">✏️</div>
+                <h1>Editar categoría</h1>
+                <p>Actualiza la información de esta categoría turística.</p>
+            </div>
+
+            <form asp-controller="Categorias"
+                  asp-action="Editar"
+                  asp-route-id="@Model.Id"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="Id" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="categoria-validation mb-3"></div>
+
+                <div class="categoria-form-group">
+                    <label asp-for="Nombre" class="categoria-form-label">
+                        Nombre de la categoría *
+                    </label>
+                    <input asp-for="Nombre"
+                           class="categoria-form-control"
+                           placeholder="Ej. Playas, Montañas, Aventura" />
+                    <span asp-validation-for="Nombre"
+                          class="categoria-validation"></span>
+                </div>
+
+                <div class="categoria-form-group">
+                    <label asp-for="Descripcion" class="categoria-form-label">
+                        Descripción
+                    </label>
+                    <textarea asp-for="Descripcion"
+                              class="categoria-form-control"
+                              rows="4"
+                              placeholder="Describe brevemente esta categoría..."></textarea>
+                    <span asp-validation-for="Descripcion"
+                          class="categoria-validation"></span>
+                </div>
+
+                <div class="categoria-form-group">
+                    <label asp-for="Icono" class="categoria-form-label">
+                        Icono de la categoría
+                    </label>
+                    <input asp-for="Icono"
+                           class="categoria-form-control"
+                           placeholder="Ej. 🏖️, ⛰️, 🌿" />
+                    <span asp-validation-for="Icono"
+                          class="categoria-validation"></span>
+                    <div class="categoria-info mt-2">
+                        💡 Puedes utilizar un emoji para representar visualmente la categoría.
+                    </div>
+                </div>
+
+                <div class="categoria-form-group">
+                    <div class="categoria-switch">
+                        <input asp-for="Activo" type="checkbox" />
+                        <label asp-for="Activo">
+                            Categoría activa
+                        </label>
+                    </div>
+                </div>
+
+                <div class="categoria-form-actions">
+                    <a asp-controller="Categorias"
+                       asp-action="Index"
+                       class="categoria-btn categoria-btn-cancelar">
+                        Cancelar
+                    </a>
+
+                    <button type="submit"
+                            class="categoria-btn categoria-btn-guardar">
+                        Guardar cambios
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

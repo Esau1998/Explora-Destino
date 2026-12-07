@@ -1,0 +1,376 @@
+﻿@using ExploraDestinos.Models
+
+@{
+    ViewData["Title"] = "Registrar pago";
+
+    var solicitud = ViewBag.Solicitud as SolicitudVisita;
+    decimal monto = ViewBag.Monto ?? 0m;
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    .pago-page {
+        font-family: 'DM Sans', sans-serif;
+        background: #f5f7f2;
+        min-height: 85vh;
+        padding: 40px 20px 60px;
+    }
+
+    .pago-container {
+        max-width: 850px;
+        margin: auto;
+    }
+
+    .pago-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+        .pago-header h1 {
+            font-family: 'Playfair Display', serif;
+            color: #073b30;
+            font-size: 35px;
+            margin-bottom: 8px;
+        }
+
+        .pago-header p {
+            color: #718078;
+        }
+
+    .pago-card {
+        background: white;
+        border-radius: 22px;
+        padding: 30px;
+        box-shadow: 0 10px 35px rgba(7, 59, 48, .08);
+        border: 1px solid #e9eee9;
+    }
+
+    .resumen {
+        background: #edf5ef;
+        border-radius: 16px;
+        padding: 22px;
+        margin-bottom: 25px;
+    }
+
+        .resumen h2 {
+            font-family: 'Playfair Display', serif;
+            color: #073b30;
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+
+    .resumen-datos {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .resumen-dato small {
+        display: block;
+        color: #718078;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .resumen-dato strong {
+        color: #24483b;
+        font-size: 14px;
+    }
+
+    .monto {
+        margin-top: 20px;
+        padding-top: 17px;
+        border-top: 1px solid #cdded1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .monto span {
+            color: #426253;
+            font-weight: 700;
+        }
+
+        .monto strong {
+            color: #073b30;
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+    .campo {
+        margin-bottom: 22px;
+    }
+
+        .campo label {
+            display: block;
+            color: #24483b;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 9px;
+        }
+
+        .campo select,
+        .campo input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dce5dd;
+            border-radius: 11px;
+            background: #fbfcfa;
+            font-family: inherit;
+            font-size: 14px;
+            color: #24483b;
+            box-sizing: border-box;
+        }
+
+            .campo select:focus,
+            .campo input:focus {
+                outline: none;
+                border-color: #24664f;
+                box-shadow: 0 0 0 3px rgba(36, 102, 79, .10);
+            }
+
+    .ayuda {
+        display: block;
+        color: #78847d;
+        font-size: 12px;
+        margin-top: 8px;
+    }
+
+    .aviso {
+        background: #fff5df;
+        border: 1px solid #f0dfb9;
+        color: #805d19;
+        padding: 15px;
+        border-radius: 12px;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 22px;
+    }
+
+    .mensaje-error {
+        background: #fce5e2;
+        color: #a52c25;
+        padding: 13px 16px;
+        border-radius: 11px;
+        margin-bottom: 18px;
+        font-weight: 600;
+    }
+
+    .acciones {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 13px 21px;
+        border-radius: 11px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 800;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .btn-guardar {
+        background: #073b30;
+        color: white;
+    }
+
+        .btn-guardar:hover {
+            background: #24664f;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .btn-volver {
+        background: #edf1ed;
+        color: #426253;
+    }
+
+        .btn-volver:hover {
+            background: #dce7dd;
+            color: #073b30;
+        }
+
+    @@media (max-width: 600px) {
+        .pago-header h1 {
+            font-size: 28px;
+        }
+
+        .pago-card {
+            padding: 19px;
+        }
+
+        .resumen-datos {
+            grid-template-columns: 1fr;
+        }
+
+        .monto strong {
+            font-size: 23px;
+        }
+
+        .acciones {
+            flex-direction: column;
+        }
+
+        .btn {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    }
+</style>
+
+<div class="pago-page">
+    <div class="pago-container">
+
+        <div class="pago-header">
+            <h1>Registrar pago</h1>
+            <p>Completa los datos para registrar el pago de tu visita.</p>
+        </div>
+
+        <div class="pago-card">
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="mensaje-error">
+                    @TempData["Error"]
+                </div>
+            }
+
+            @if (solicitud != null)
+            {
+                <div class="resumen">
+
+                    <h2>Resumen de tu visita</h2>
+
+                    <div class="resumen-datos">
+
+                        <div class="resumen-dato">
+                            <small>Destino</small>
+                            <strong>@solicitud.Destino?.Nombre</strong>
+                        </div>
+
+                        <div class="resumen-dato">
+                            <small>Fecha de visita</small>
+                            <strong>
+                                @solicitud.FechaVisita?.ToString("dd/MM/yyyy HH:mm")
+                            </strong>
+                        </div>
+
+                        <div class="resumen-dato">
+                            <small>Personas</small>
+                            <strong>@solicitud.CantidadPersonas</strong>
+                        </div>
+
+                        <div class="resumen-dato">
+                            <small>Precio por persona</small>
+                            <strong>
+                                $@solicitud.Destino?.PrecioReferencial?.ToString("N2")
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <div class="monto">
+                        <span>Monto total de demostración</span>
+                        <strong>$@monto.ToString("N2")</strong>
+                    </div>
+
+                </div>
+
+                <div class="aviso">
+                    <strong>Modo de demostración:</strong>
+                    Este formulario registra un pago de prueba.
+                    No realiza cobros reales ni solicita información bancaria.
+                </div>
+
+                <form asp-controller="Pagos"
+                      asp-action="Registrar"
+                      method="post"
+                      enctype="multipart/form-data">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden"
+                           name="solicitudId"
+                           value="@solicitud.Id">
+
+                    <div class="campo">
+
+                        <label for="metodoPago">Método de pago</label>
+
+                        <select id="metodoPago"
+                                name="metodoPago"
+                                required>
+
+                            <option value="">Selecciona un método</option>
+
+                            <option value="Transferencia de demostración">
+                                Transferencia de demostración
+                            </option>
+
+                            <option value="Efectivo de demostración">
+                                Efectivo de demostración
+                            </option>
+
+                            <option value="Tarjeta de demostración">
+                                Tarjeta de demostración
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="comprobante">
+                            Adjuntar comprobante
+                        </label>
+
+                        <input type="file"
+                               id="comprobante"
+                               name="comprobante"
+                               accept=".jpg,.jpeg,.png,.webp"
+                               required>
+
+                        <span class="ayuda">
+                            Formatos permitidos: JPG, PNG y WEBP.
+                            Tamaño máximo: 5 MB.
+                        </span>
+
+                    </div>
+
+                    <div class="acciones">
+
+                        <a asp-controller="SolicitudesVisita"
+                           asp-action="MisSolicitudes"
+                           class="btn btn-volver">
+                            Volver
+                        </a>
+
+                        <button type="submit"
+                                class="btn btn-guardar">
+                            Registrar pago
+                        </button>
+
+                    </div>
+
+                </form>
+            }
+
+        </div>
+    </div>
+</div>

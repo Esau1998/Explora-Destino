@@ -1,0 +1,180 @@
+﻿@model ExploraDestinos.Models.UsuarioAdminViewModel
+
+@{
+    ViewData["Title"] = "Crear usuario";
+    Layout = "_Layout";
+}
+
+<style>
+    .crear-page {
+        max-width: 850px;
+        margin: 35px auto;
+        padding: 20px;
+        color: #263b32;
+    }
+
+    .crear-header {
+        margin-bottom: 25px;
+    }
+
+        .crear-header h1 {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .crear-header p {
+            color: #78867e;
+        }
+
+    .crear-card {
+        background: white;
+        padding: 30px;
+        border-radius: 18px;
+        border: 1px solid #e8eee9;
+        box-shadow: 0 5px 25px rgba(0,0,0,.04);
+    }
+
+    .campo {
+        margin-bottom: 20px;
+    }
+
+        .campo label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .campo input, .campo select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce5df;
+            border-radius: 9px;
+            outline: none;
+        }
+
+            .campo input:focus, .campo select:focus {
+                border-color: #174c40;
+                box-shadow: 0 0 0 3px rgba(23,76,64,.08);
+            }
+
+    .ayuda {
+        color: #78867e;
+        font-size: 12px;
+        margin-top: 6px;
+    }
+
+    .check {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 20px 0;
+    }
+
+        .check input {
+            width: 18px;
+            height: 18px;
+        }
+
+    .botones {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+
+    .btn-guardar {
+        background: #174c40;
+        color: white;
+        border: none;
+        padding: 12px 23px;
+        border-radius: 9px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .btn-volver {
+        background: #edf2ee;
+        color: #174c40;
+        padding: 12px 23px;
+        border-radius: 9px;
+        text-decoration: none;
+        font-weight: 700;
+    }
+
+    .errores {
+        color: #bd3434;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div class="crear-page">
+
+    <div class="crear-header">
+        <h1>Crear nuevo usuario</h1>
+        <p>Registra una cuenta de empleado o gerente para ExploraDestinos.</p>
+    </div>
+
+    <div class="crear-card">
+
+        <form asp-action="CrearUsuario" method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="All" class="errores"></div>
+
+            <div class="campo">
+                <label asp-for="NombreCompleto">Nombre completo</label>
+                <input asp-for="NombreCompleto"
+                       placeholder="Escribe el nombre completo" />
+                <span asp-validation-for="NombreCompleto" class="errores"></span>
+            </div>
+
+            <div class="campo">
+                <label asp-for="Correo">Correo electrónico</label>
+                <input asp-for="Correo"
+                       type="email"
+                       placeholder="ejemplo@correo.com" />
+                <span asp-validation-for="Correo" class="errores"></span>
+            </div>
+
+            <div class="campo">
+                <label asp-for="Contrasena">Contraseña</label>
+                <input asp-for="Contrasena"
+                       type="password"
+                       placeholder="Escribe una contraseña segura" />
+                <div class="ayuda">
+                    Mínimo 8 caracteres, incluyendo mayúscula, minúscula,
+                    número y símbolo.
+                </div>
+                <span asp-validation-for="Contrasena" class="errores"></span>
+            </div>
+
+            <div class="campo">
+                <label asp-for="Rol">Tipo de usuario</label>
+                <select asp-for="Rol">
+                    <option value="">Selecciona un rol</option>
+                    <option value="Gerente">Gerente</option>
+                    <option value="Empleado">Empleado</option>
+                </select>
+                <span asp-validation-for="Rol" class="errores"></span>
+            </div>
+
+            <div class="check">
+                <input asp-for="Activo" />
+                <label asp-for="Activo">Cuenta activa</label>
+            </div>
+
+            <div class="botones">
+                <button type="submit" class="btn-guardar">
+                    Crear usuario
+                </button>
+
+                <a asp-action="Usuarios" class="btn-volver">
+                    Volver
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+</div>

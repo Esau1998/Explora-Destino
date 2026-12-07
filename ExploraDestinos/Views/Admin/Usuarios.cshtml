@@ -1,0 +1,309 @@
+﻿@model List<ExploraDestinos.Models.UsuarioAdminViewModel>
+
+@using System.Security.Claims
+
+@{
+    ViewData["Title"] = "Administración de usuarios";
+    Layout = "_Layout";
+
+    var idAdministradorActual = User.FindFirstValue(ClaimTypes.NameIdentifier);
+}
+
+<style>
+    .usuarios-page {
+        padding: 30px;
+        color: #263b32;
+    }
+
+    .usuarios-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+        .usuarios-header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .usuarios-header p {
+            color: #78867e;
+            margin: 0;
+        }
+
+    .btn-crear {
+        background: #174c40;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .btn-crear:hover {
+            background: #103a32;
+            color: white;
+        }
+
+    .usuarios-card {
+        background: white;
+        border: 1px solid #e8eee9;
+        border-radius: 16px;
+        padding: 22px;
+        overflow-x: auto;
+        box-shadow: 0 5px 20px rgba(0,0,0,.04);
+    }
+
+    .usuarios-tabla {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 850px;
+    }
+
+        .usuarios-tabla th {
+            background: #f5f8f5;
+            color: #64736b;
+            font-size: 12px;
+            text-transform: uppercase;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .usuarios-tabla td {
+            padding: 16px 15px;
+            border-bottom: 1px solid #edf1ed;
+            font-size: 14px;
+        }
+
+    .usuario-nombre {
+        font-weight: 700;
+    }
+
+    .usuario-correo {
+        color: #78867e;
+        font-size: 13px;
+    }
+
+    .rol {
+        display: inline-block;
+        padding: 6px 11px;
+        border-radius: 20px;
+        background: #edf4ef;
+        color: #174c40;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .estado-activo {
+        color: #16834a;
+        font-weight: 700;
+    }
+
+    .estado-inactivo {
+        color: #bd4141;
+        font-weight: 700;
+    }
+
+    .acciones {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .btn-editar,
+    .btn-estado,
+    .btn-eliminar {
+        padding: 7px 11px;
+        border-radius: 7px;
+        border: none;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .btn-editar {
+        background: #eaf1ed;
+        color: #174c40;
+    }
+
+        .btn-editar:hover {
+            background: #dce9e0;
+            color: #174c40;
+        }
+
+    .btn-estado {
+        background: #fff0e8;
+        color: #a34d22;
+    }
+
+        .btn-estado:hover {
+            background: #ffe2d2;
+        }
+
+    .btn-eliminar {
+        background: #fdeaea;
+        color: #b52e2e;
+    }
+
+        .btn-eliminar:hover {
+            background: #f8d5d5;
+        }
+
+    .mensaje {
+        padding: 13px;
+        border-radius: 9px;
+        margin-bottom: 18px;
+        background: #eaf7ee;
+        color: #187344;
+    }
+
+    .mensaje-error {
+        background: #fff0f0;
+        color: #b52e2e;
+    }
+
+    .sin-usuarios {
+        text-align: center;
+        padding: 35px;
+        color: #78867e;
+    }
+</style>
+
+<div class="usuarios-page">
+
+    <div class="usuarios-header">
+        <div>
+            <h1>Administración de usuarios</h1>
+            <p>Consulta y administra las cuentas de ExploraDestinos.</p>
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="CrearUsuario"
+           class="btn-crear">
+            + Crear usuario
+        </a>
+    </div>
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="mensaje">@TempData["Mensaje"]</div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="mensaje mensaje-error">@TempData["Error"]</div>
+    }
+
+    <div class="usuarios-card">
+
+        @if (Model != null && Model.Any())
+        {
+            <table class="usuarios-tabla">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Correo electrónico</th>
+                        <th>Rol</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var usuario in Model)
+                    {
+                        <tr>
+                            <td class="usuario-nombre">
+                                @usuario.NombreCompleto
+                            </td>
+
+                            <td class="usuario-correo">
+                                @usuario.Correo
+                            </td>
+
+                            <td>
+                                <span class="rol">@usuario.Rol</span>
+                            </td>
+
+                            <td>
+                                @if (usuario.Activo)
+                                {
+                                    <span class="estado-activo">● Activo</span>
+                                }
+                                else
+                                {
+                                    <span class="estado-inactivo">● Inactivo</span>
+                                }
+                            </td>
+
+                            <td>
+                                <div class="acciones">
+
+                                    <a asp-controller="Admin"
+                                       asp-action="EditarUsuario"
+                                       asp-route-id="@usuario.Id"
+                                       class="btn-editar">
+                                        Editar
+                                    </a>
+
+                                    @if (usuario.Rol != "Administrador")
+                                    {
+                                        <form asp-controller="Admin"
+                                              asp-action="CambiarEstado"
+                                              method="post"
+                                              onsubmit="return confirm('¿Deseas cambiar el estado de esta cuenta?');">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="@usuario.Id" />
+
+                                            <button type="submit" class="btn-estado">
+                                                @(usuario.Activo ? "Desactivar" : "Activar")
+                                            </button>
+                                        </form>
+
+                                        @if (usuario.Id != idAdministradorActual)
+                                        {
+                                            <form asp-controller="Admin"
+                                                  asp-action="EliminarUsuario"
+                                                  method="post"
+                                                  onsubmit="return confirm('¿Estás seguro de que deseas eliminar permanentemente esta cuenta? Esta acción no se puede deshacer.');">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <input type="hidden"
+                                                       name="id"
+                                                       value="@usuario.Id" />
+
+                                                <button type="submit" class="btn-eliminar">
+                                                    Eliminar
+                                                </button>
+                                            </form>
+                                        }
+                                    }
+
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="sin-usuarios">
+                <h3>No hay usuarios registrados</h3>
+                <p>Cuando se registren usuarios, aparecerán aquí.</p>
+            </div>
+        }
+
+    </div>
+</div>

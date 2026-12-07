@@ -1,0 +1,638 @@
+﻿@model ExploraDestinos.Controllers.LoginViewModel
+
+@{
+    ViewData["Title"] = "Iniciar sesión";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Iniciar sesión | Explora Destinos</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+            :root {
+                --verde: #073c32;
+                --verde-claro: #175d4b;
+                --menta: #dceee5;
+                --texto: #183b32;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                min-height: 100vh;
+                font-family: 'DM Sans', sans-serif;
+                background: #073c32;
+            }
+
+            a {
+                text-decoration: none;
+            }
+
+            .login-layout {
+                min-height: 100vh;
+                display: flex;
+                overflow: hidden;
+            }
+
+            /* MENÚ LATERAL */
+
+            .sidebar {
+                width: 195px;
+                min-width: 195px;
+                padding: 24px 13px;
+                background: linear-gradient(180deg, #073d32, #032d26);
+                color: white;
+                display: flex;
+                flex-direction: column;
+                position: relative;
+                z-index: 2;
+            }
+
+            .marca {
+                display: flex;
+                align-items: center;
+                gap: 9px;
+                padding: 0 5px 22px;
+                border-bottom: 1px solid rgba(255,255,255,.15);
+            }
+
+            .marca-icono {
+                width: 39px;
+                height: 39px;
+                border-radius: 50%;
+                background: #dceee5;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 21px;
+                flex-shrink: 0;
+            }
+
+            .marca-texto {
+                color: white;
+                font-family: 'Playfair Display', serif;
+                font-size: 16px;
+                font-weight: 700;
+                line-height: 1.2;
+            }
+
+                .marca-texto small {
+                    display: block;
+                    margin-top: 5px;
+                    font-family: 'DM Sans', sans-serif;
+                    font-size: 7px;
+                    letter-spacing: 1px;
+                    color: #c2d9cd;
+                }
+
+            .menu-titulo {
+                margin: 24px 8px 12px;
+                color: #9fc5b3;
+                font-size: 9px;
+                font-weight: 800;
+                letter-spacing: 1.5px;
+            }
+
+            .menu {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+            }
+
+                .menu a {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 11px 10px;
+                    border-radius: 9px;
+                    color: #e2eee7;
+                    font-size: 11px;
+                    font-weight: 600;
+                    transition: .25s ease;
+                }
+
+                    .menu a span {
+                        width: 19px;
+                        text-align: center;
+                        font-size: 15px;
+                    }
+
+                    .menu a:hover {
+                        background: rgba(255,255,255,.12);
+                        color: white;
+                        transform: translateX(4px);
+                    }
+
+                    .menu a.activo {
+                        background: #dceee5;
+                        color: #073c32;
+                    }
+
+            .sidebar-bottom {
+                margin-top: auto;
+                padding-top: 20px;
+            }
+
+            .sidebar-login {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 8px;
+                padding: 12px 8px;
+                border: 1px solid rgba(255,255,255,.28);
+                border-radius: 10px;
+                color: white;
+                font-size: 11px;
+                font-weight: 700;
+                transition: .25s ease;
+            }
+
+                .sidebar-login:hover {
+                    background: white;
+                    color: var(--verde);
+                }
+
+            /* FONDO PRINCIPAL */
+
+            .login-fondo {
+                flex: 1;
+                min-width: 0;
+                min-height: 100vh;
+                position: relative;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 45px 25px;
+                background-image: linear-gradient(rgba(4,35,29,.20), rgba(4,35,29,.35)), url('https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=2000&q=90');
+                background-position: center;
+                background-size: cover;
+                background-repeat: no-repeat;
+            }
+
+                .login-fondo::before {
+                    content: "";
+                    position: absolute;
+                    inset: 0;
+                    background: radial-gradient( circle at center, transparent 20%, rgba(0,35,27,.20) 100% );
+                    pointer-events: none;
+                }
+
+            /* TARJETA */
+
+            .login-contenedor {
+                width: 100%;
+                max-width: 430px;
+                position: relative;
+                z-index: 1;
+                padding: 34px 35px 30px;
+                border: 1px solid rgba(255,255,255,.75);
+                border-radius: 19px;
+                background: rgba(255,255,255,.96);
+                box-shadow: 0 25px 75px rgba(0,0,0,.30);
+                animation: aparecer .75s ease both;
+            }
+
+            @@keyframes aparecer {
+                from {
+                    opacity: 0;
+                    transform: translateY(25px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .logo {
+                width: 47px;
+                height: 47px;
+                margin: 0 auto 13px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                background: var(--verde);
+                color: white;
+                font-size: 24px;
+                box-shadow: 0 7px 18px rgba(7,60,50,.20);
+            }
+
+            h1 {
+                margin: 0;
+                text-align: center;
+                color: #142f28;
+                font-family: 'Playfair Display', serif;
+                font-size: 25px;
+                font-weight: 700;
+            }
+
+            .descripcion {
+                max-width: 290px;
+                margin: 9px auto 25px;
+                color: #737d78;
+                font-size: 11px;
+                line-height: 1.7;
+                text-align: center;
+            }
+
+            /* FORMULARIO */
+
+            .form-label {
+                display: block;
+                margin-bottom: 7px;
+                color: #344b42;
+                font-size: 11px;
+                font-weight: 700;
+            }
+
+            .form-control {
+                width: 100%;
+                height: 43px;
+                margin-bottom: 17px;
+                padding: 0 13px;
+                border: 1px solid #dce5df;
+                border-radius: 9px;
+                background: #fbfcfb;
+                color: #263d34;
+                font-family: 'DM Sans', sans-serif;
+                font-size: 12px;
+                transition: .25s ease;
+            }
+
+                .form-control:focus {
+                    outline: none;
+                    border-color: #26765e;
+                    background: white;
+                    box-shadow: 0 0 0 4px rgba(38,118,94,.11);
+                }
+
+                .form-control::placeholder {
+                    color: #a0aaa4;
+                }
+
+            .recordarme {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin: 0 0 19px;
+                color: #68766f;
+                font-size: 10px;
+                cursor: pointer;
+            }
+
+                .recordarme input {
+                    accent-color: #176b53;
+                    width: 14px;
+                    height: 14px;
+                    cursor: pointer;
+                }
+
+            .btn-login {
+                width: 100%;
+                min-height: 44px;
+                border: none;
+                border-radius: 25px;
+                background: linear-gradient(110deg, #155c48, #073d32);
+                color: white;
+                font-family: 'DM Sans', sans-serif;
+                font-size: 11px;
+                font-weight: 800;
+                letter-spacing: .4px;
+                cursor: pointer;
+                box-shadow: 0 7px 18px rgba(7,60,50,.18);
+                transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+            }
+
+                .btn-login:hover {
+                    transform: translateY(-3px);
+                    box-shadow: 0 12px 25px rgba(7,60,50,.28);
+                    background: linear-gradient(110deg, #20775e, #10513f);
+                }
+
+                .btn-login:active {
+                    transform: scale(.98);
+                }
+
+                .btn-login span {
+                    display: inline-block;
+                    margin-left: 6px;
+                    transition: transform .25s ease;
+                }
+
+                .btn-login:hover span {
+                    transform: translateX(5px);
+                }
+
+            .separador {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin: 20px 0;
+                color: #929d96;
+                font-size: 10px;
+            }
+
+                .separador::before,
+                .separador::after {
+                    content: "";
+                    height: 1px;
+                    flex: 1;
+                    background: #e6ebe7;
+                }
+
+            .enlace {
+                text-align: center;
+                margin-top: 19px;
+                color: #727d76;
+                font-size: 10px;
+            }
+
+                .enlace a {
+                    color: #17614c;
+                    font-weight: 800;
+                    transition: .2s ease;
+                }
+
+                    .enlace a:hover {
+                        color: #0a382e;
+                        text-decoration: underline;
+                    }
+
+            .volver {
+                display: block;
+                margin-top: 17px;
+                text-align: center;
+                color: #6d7c73;
+                font-size: 10px;
+                font-weight: 600;
+                transition: .2s ease;
+            }
+
+                .volver:hover {
+                    color: #145b46;
+                }
+
+            .text-danger {
+                display: block;
+                margin: -11px 0 13px;
+                color: #bd4545;
+                font-size: 10px;
+            }
+
+            .validacion-general {
+                margin: 0 0 15px;
+                padding: 10px 12px;
+                border-radius: 8px;
+                background: #fff1f0;
+                color: #b33b35;
+                font-size: 11px;
+            }
+
+            /* RESPONSIVE */
+
+            @@media (max-width: 760px) {
+                .sidebar {
+                    width: 75px;
+                    min-width: 75px;
+                    padding: 18px 8px;
+                }
+
+                .marca {
+                    justify-content: center;
+                    padding: 0 0 18px;
+                }
+
+                .marca-texto,
+                .menu-titulo,
+                .menu a .menu-texto,
+                .sidebar-login .login-texto {
+                    display: none;
+                }
+
+                .menu a {
+                    justify-content: center;
+                    padding: 12px 5px;
+                }
+
+                    .menu a span {
+                        font-size: 19px;
+                    }
+
+                .sidebar-login {
+                    font-size: 17px;
+                }
+
+                .login-contenedor {
+                    max-width: 410px;
+                    padding: 30px 25px;
+                }
+            }
+
+            @@media (max-width: 480px) {
+                .login-layout {
+                    flex-direction: column;
+                }
+
+                .sidebar {
+                    width: 100%;
+                    min-width: 0;
+                    min-height: auto;
+                    padding: 12px 15px;
+                }
+
+                .marca {
+                    justify-content: flex-start;
+                    border: none;
+                    padding: 0;
+                }
+
+                .marca-texto {
+                    display: flex;
+                }
+
+                .menu-titulo,
+                .menu,
+                .sidebar-bottom {
+                    display: none;
+                }
+
+                .login-fondo {
+                    min-height: calc(100vh - 65px);
+                    padding: 30px 15px;
+                }
+
+                .login-contenedor {
+                    padding: 28px 22px;
+                }
+
+                h1 {
+                    font-size: 23px;
+                }
+            }
+
+            @@media (prefers-reduced-motion: reduce) {
+                *,
+                *::before,
+                *::after {
+                    animation-duration: .01ms !important;
+                    transition-duration: .01ms !important;
+                }
+            }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-layout">
+
+        <aside class="sidebar">
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="marca">
+
+                <span class="marca-icono">🏞️</span>
+
+                <span class="marca-texto">
+                    Explora Destinos
+                    <small>DESCUBRE • EXPLORA • DISFRUTA</small>
+                </span>
+            </a>
+
+            <div class="menu-titulo">MENÚ PRINCIPAL</div>
+
+            <nav class="menu">
+
+                <a asp-controller="Home" asp-action="Index">
+                    <span>🏠</span>
+                    <span class="menu-texto">Inicio</span>
+                </a>
+
+                <a asp-controller="Home" asp-action="Explorar">
+                    <span>🗺️</span>
+                    <span class="menu-texto">Explorar destinos</span>
+                </a>
+
+                <a asp-controller="Paises" asp-action="Index">
+                    <span>🌎</span>
+                    <span class="menu-texto">Países</span>
+                </a>
+
+                <a asp-controller="Categorias" asp-action="Index">
+                    <span>🏷️</span>
+                    <span class="menu-texto">Categorías</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a asp-controller="Cuenta"
+                   asp-action="IniciarSesion"
+                   class="sidebar-login">
+                    <span>↪</span>
+                    <span class="login-texto">Iniciar sesión</span>
+                </a>
+            </div>
+
+        </aside>
+
+        <main class="login-fondo">
+
+            <section class="login-contenedor">
+
+                <div class="logo">🏞️</div>
+
+                <h1>Bienvenido de nuevo</h1>
+
+                <p class="descripcion">
+                    Inicia sesión para continuar explorando
+                    los mejores destinos del mundo.
+                </p>
+
+                <form asp-controller="Cuenta"
+                      asp-action="IniciarSesion"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="validacion-general">
+                    </div>
+
+                    <label asp-for="Correo" class="form-label">
+                        Correo electrónico
+                    </label>
+
+                    <input asp-for="Correo"
+                           class="form-control"
+                           type="email"
+                           placeholder="ejemplo@correo.com"
+                           autocomplete="email" />
+
+                    <span asp-validation-for="Correo"
+                          class="text-danger">
+                    </span>
+
+                    <label asp-for="Contrasena" class="form-label">
+                        Contraseña
+                    </label>
+
+                    <input asp-for="Contrasena"
+                           class="form-control"
+                           type="password"
+                           placeholder="Ingresa tu contraseña"
+                           autocomplete="current-password" />
+
+                    <span asp-validation-for="Contrasena"
+                          class="text-danger">
+                    </span>
+
+                    <label class="recordarme">
+                        <input asp-for="Recordarme" type="checkbox" />
+                        Recordarme
+                    </label>
+
+                    <button type="submit" class="btn-login">
+                        INICIAR SESIÓN <span>→</span>
+                    </button>
+
+                </form>
+
+                <div class="separador">
+                    Explora comienza aquí
+                </div>
+
+                <div class="enlace">
+                    ¿No tienes una cuenta?
+                    <a asp-controller="Cuenta" asp-action="Registro">
+                        Regístrate aquí
+                    </a>
+                </div>
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="volver">
+                    ← Volver al inicio
+                </a>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

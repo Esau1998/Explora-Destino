@@ -1,0 +1,328 @@
+﻿@model ExploraDestinos.Models.SolicitudVisita
+
+@{
+    ViewData["Title"] = "Solicitar visita";
+    var destino = ViewBag.Destino as ExploraDestinos.Models.Destino;
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    .solicitud-page {
+        font-family: 'DM Sans', sans-serif;
+        padding: 35px 20px 60px;
+        background: #f5f7f2;
+        min-height: 85vh;
+    }
+
+    .solicitud-container {
+        max-width: 1050px;
+        margin: auto;
+    }
+
+    .solicitud-encabezado {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+        .solicitud-encabezado h1 {
+            font-family: 'Playfair Display', serif;
+            color: #073b30;
+            font-size: 36px;
+            font-weight: 800;
+        }
+
+        .solicitud-encabezado p {
+            color: #66756e;
+            font-size: 15px;
+        }
+
+    .solicitud-card {
+        background: white;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 12px 35px rgba(7, 59, 48, .09);
+        display: grid;
+        grid-template-columns: .9fr 1.1fr;
+    }
+
+    .destino-panel {
+        background: #073b30;
+        color: white;
+        padding: 30px;
+    }
+
+        .destino-panel img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 22px;
+        }
+
+        .destino-panel h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .destino-panel p {
+            color: #dceee5;
+            line-height: 1.7;
+        }
+
+    .formulario-panel {
+        padding: 35px;
+    }
+
+        .formulario-panel h3 {
+            color: #073b30;
+            font-weight: 800;
+            margin-bottom: 23px;
+        }
+
+    .campo {
+        margin-bottom: 18px;
+    }
+
+        .campo label {
+            display: block;
+            color: #29483e;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .campo input,
+        .campo textarea {
+            width: 100%;
+            border: 1px solid #dce6df;
+            border-radius: 11px;
+            padding: 12px 14px;
+            font-family: 'DM Sans', sans-serif;
+            outline: none;
+            background: #fbfcfa;
+        }
+
+            .campo input:focus,
+            .campo textarea:focus {
+                border-color: #24664f;
+                box-shadow: 0 0 0 3px rgba(36, 102, 79, .10);
+            }
+
+        .campo textarea {
+            min-height: 105px;
+            resize: vertical;
+        }
+
+    .fila-campos {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .texto-error {
+        color: #c0392b;
+        font-size: 12px;
+        display: block;
+        margin-top: 5px;
+    }
+
+    .botones {
+        display: flex;
+        gap: 12px;
+        margin-top: 25px;
+        flex-wrap: wrap;
+    }
+
+    .btn-enviar {
+        background: #073b30;
+        color: white;
+        border: none;
+        padding: 13px 22px;
+        border-radius: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: .25s;
+    }
+
+        .btn-enviar:hover {
+            background: #24664f;
+            transform: translateY(-2px);
+        }
+
+    .btn-volver {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        color: #073b30;
+        background: #e7f0e9;
+        padding: 13px 22px;
+        border-radius: 11px;
+        font-weight: 700;
+    }
+
+        .btn-volver:hover {
+            background: #d5e8dc;
+            color: #073b30;
+        }
+
+    @@media (max-width: 750px) {
+        .solicitud-card {
+            grid-template-columns: 1fr;
+        }
+
+        .destino-panel,
+        .formulario-panel {
+            padding: 24px;
+        }
+
+        .solicitud-encabezado h1 {
+            font-size: 29px;
+        }
+    }
+
+    @@media (max-width: 450px) {
+        .fila-campos {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+    }
+</style>
+
+<div class="solicitud-page">
+    <div class="solicitud-container">
+
+        <div class="solicitud-encabezado">
+            <h1>Solicita tu visita</h1>
+            <p>Completa tus datos y organiza tu próxima experiencia.</p>
+        </div>
+
+        @if (destino == null)
+        {
+            <div class="alert alert-danger">
+                No se encontró la información del destino.
+            </div>
+        }
+        else
+        {
+            <div class="solicitud-card">
+
+                <div class="destino-panel">
+                    @if (!string.IsNullOrWhiteSpace(destino.ImagenUrl))
+                    {
+                        <img src="@destino.ImagenUrl" alt="@destino.Nombre">
+                    }
+
+                    <h2>@destino.Nombre</h2>
+
+                    <p>
+                        <strong>Ciudad:</strong> @destino.Ciudad
+                    </p>
+
+                    <p>
+                        @destino.Descripcion
+                    </p>
+
+                    <p>
+                        <strong>Precio referencial:</strong>
+                        @destino.PrecioReferencial
+                    </p>
+                </div>
+
+                <div class="formulario-panel">
+                    <h3>Información de tu solicitud</h3>
+
+                    <form asp-controller="SolicitudesVisita"
+                          asp-action="Crear"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden" asp-for="DestinoId">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="campo">
+                            <label asp-for="NombreVisitante">Nombre completo</label>
+                            <input asp-for="NombreVisitante"
+                                   placeholder="Tu nombre completo">
+                            <span asp-validation-for="NombreVisitante"
+                                  class="texto-error"></span>
+                        </div>
+
+                        <div class="campo">
+                            <label asp-for="Correo">Correo electrónico</label>
+                            <input asp-for="Correo"
+                                   type="email"
+                                   placeholder="correo@ejemplo.com">
+                            <span asp-validation-for="Correo"
+                                  class="texto-error"></span>
+                        </div>
+
+                        <div class="campo">
+                            <label asp-for="Telefono">Teléfono</label>
+                            <input asp-for="Telefono"
+                                   placeholder="Tu número de teléfono">
+                            <span asp-validation-for="Telefono"
+                                  class="texto-error"></span>
+                        </div>
+
+                        <div class="fila-campos">
+                            <div class="campo">
+                                <label asp-for="FechaVisita">Fecha y hora</label>
+                                <input asp-for="FechaVisita"
+                                       type="datetime-local"
+                                       asp-format="{0:yyyy-MM-ddTHH:mm}">
+                                <span asp-validation-for="FechaVisita"
+                                      class="texto-error"></span>
+                            </div>
+
+                            <div class="campo">
+                                <label asp-for="CantidadPersonas">Personas</label>
+                                <input asp-for="CantidadPersonas"
+                                       type="number"
+                                       min="1"
+                                       max="50">
+                                <span asp-validation-for="CantidadPersonas"
+                                      class="texto-error"></span>
+                            </div>
+                        </div>
+
+                        <div class="campo">
+                            <label asp-for="Mensaje">Mensaje adicional</label>
+                            <textarea asp-for="Mensaje"
+                                      placeholder="¿Tienes alguna indicación especial?"></textarea>
+                            <span asp-validation-for="Mensaje"
+                                  class="texto-error"></span>
+                        </div>
+
+                        <div class="botones">
+                            <button type="submit" class="btn-enviar">
+                                Enviar solicitud
+                            </button>
+
+                            <a asp-controller="Home"
+                               asp-action="Explorar"
+                               class="btn-volver">
+                                Volver a destinos
+                            </a>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        }
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

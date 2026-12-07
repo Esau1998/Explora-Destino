@@ -1,0 +1,357 @@
+﻿@model IEnumerable<ExploraDestinos.Models.PagoVisita>
+
+@{
+    ViewData["Title"] = "Mis pagos";
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    .pagos-page {
+        font-family: 'DM Sans', sans-serif;
+        background: #f5f7f2;
+        min-height: 85vh;
+        padding: 40px 22px 60px;
+    }
+
+    .pagos-container {
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .pagos-header {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+        .pagos-header h1 {
+            font-family: 'Playfair Display', serif;
+            color: #073b30;
+            font-size: 36px;
+        }
+
+        .pagos-header p {
+            color: #718078;
+        }
+
+    .mensaje {
+        padding: 14px 18px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        font-weight: 700;
+    }
+
+    .exito {
+        background: #dcefe4;
+        color: #145b3c;
+    }
+
+    .error {
+        background: #fce5e2;
+        color: #a52c25;
+    }
+
+    .pago-card {
+        background: white;
+        border-radius: 18px;
+        padding: 24px;
+        margin-bottom: 20px;
+        box-shadow: 0 8px 25px rgba(7, 59, 48, .07);
+        border: 1px solid #edf1ed;
+    }
+
+    .pago-superior {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+
+        .pago-superior h2 {
+            font-family: 'Playfair Display', serif;
+            color: #073b30;
+            font-size: 22px;
+            margin: 0;
+        }
+
+    .estado {
+        padding: 8px 15px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .pendiente {
+        background: #fff1d5;
+        color: #95600a;
+    }
+
+    .aprobado {
+        background: #dcefe4;
+        color: #17613e;
+    }
+
+    .rechazado {
+        background: #fce5e2;
+        color: #ad342b;
+    }
+
+    .pago-datos {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .dato {
+        background: #f7f9f6;
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+        .dato small {
+            display: block;
+            color: #78847d;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .dato strong {
+            color: #24483b;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+    .monto {
+        color: #073b30 !important;
+        font-size: 22px !important;
+        font-weight: 800;
+    }
+
+    .comprobante {
+        margin-top: 18px;
+    }
+
+        .comprobante a {
+            color: #17613e;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+            .comprobante a:hover {
+                text-decoration: underline;
+            }
+
+    .acciones-pago {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 23px;
+        padding-top: 19px;
+        border-top: 1px solid #edf1ed;
+    }
+
+    .btn-ticket {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        background: #073b30;
+        color: white;
+        padding: 12px 19px;
+        border-radius: 11px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 800;
+        transition: .2s;
+    }
+
+        .btn-ticket:hover {
+            background: #24664f;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .sin-pagos {
+        text-align: center;
+        background: white;
+        border-radius: 20px;
+        padding: 55px 25px;
+        box-shadow: 0 8px 25px rgba(7, 59, 48, .06);
+    }
+
+        .sin-pagos h2 {
+            font-family: 'Playfair Display', serif;
+            color: #073b30;
+        }
+
+        .sin-pagos p {
+            color: #718078;
+            margin: 12px 0 22px;
+        }
+
+    .btn-volver {
+        display: inline-block;
+        background: #073b30;
+        color: white;
+        text-decoration: none;
+        padding: 13px 22px;
+        border-radius: 11px;
+        font-weight: 700;
+    }
+
+        .btn-volver:hover {
+            background: #24664f;
+            color: white;
+        }
+
+    @@media (max-width: 600px) {
+        .pago-datos {
+            grid-template-columns: 1fr;
+        }
+
+        .pagos-header h1 {
+            font-size: 29px;
+        }
+
+        .pago-card {
+            padding: 18px;
+        }
+
+        .acciones-pago {
+            flex-direction: column;
+        }
+
+        .btn-ticket {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    }
+</style>
+
+<div class="pagos-page">
+    <div class="pagos-container">
+
+        <div class="pagos-header">
+            <h1>Mis pagos</h1>
+            <p>Consulta tus pagos, descarga tus tickets y revisa el estado de tus comprobantes.</p>
+        </div>
+
+        @if (TempData["Mensaje"] != null)
+        {
+            <div class="mensaje exito">
+                @TempData["Mensaje"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="mensaje error">
+                @TempData["Error"]
+            </div>
+        }
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="sin-pagos">
+                <h2>Aún no tienes pagos registrados</h2>
+                <p>Cuando registres un pago, podrás consultar aquí su información.</p>
+
+                <a asp-controller="SolicitudesVisita"
+                   asp-action="MisSolicitudes"
+                   class="btn-volver">
+                    Volver a mis solicitudes
+                </a>
+            </div>
+        }
+        else
+        {
+            @foreach (var pago in Model)
+            {
+                var claseEstado = pago.Estado switch
+                {
+                    "Pendiente" => "pendiente",
+                    "Aprobado" => "aprobado",
+                    "Rechazado" => "rechazado",
+                    _ => "pendiente"
+                };
+
+                <div class="pago-card">
+
+                    <div class="pago-superior">
+                        <h2>
+                            @(pago.SolicitudVisita?.Destino?.Nombre ?? "Destino no disponible")
+                        </h2>
+
+                        <span class="estado @claseEstado">
+                            @pago.Estado
+                        </span>
+                    </div>
+
+                    <div class="pago-datos">
+
+                        <div class="dato">
+                            <small>Monto registrado</small>
+                            <strong class="monto">$@pago.Monto.ToString("N2")</strong>
+                        </div>
+
+                        <div class="dato">
+                            <small>Método de pago</small>
+                            <strong>@pago.MetodoPago</strong>
+                        </div>
+
+                        <div class="dato">
+                            <small>Fecha de registro</small>
+                            <strong>@pago.FechaRegistro.ToString("dd/MM/yyyy HH:mm")</strong>
+                        </div>
+
+                        <div class="dato">
+                            <small>Fecha de revisión</small>
+                            <strong>
+                                @(pago.FechaRevision?.ToString("dd/MM/yyyy HH:mm") ?? "Pendiente de revisión")
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(pago.ComprobanteUrl))
+                    {
+                        <div class="comprobante">
+                            <a href="@pago.ComprobanteUrl"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Ver comprobante adjunto
+                            </a>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(pago.Observaciones))
+                    {
+                        <div class="comprobante">
+                            <strong>Observaciones del administrador:</strong>
+                            <p>@pago.Observaciones</p>
+                        </div>
+                    }
+
+                    <div class="acciones-pago">
+
+                        <a asp-controller="Pagos"
+                           asp-action="Ticket"
+                           asp-route-id="@pago.Id"
+                           class="btn-ticket">
+                            <span>▤</span>
+                            Ver ticket de pago
+                        </a>
+
+                    </div>
+
+                </div>
+            }
+        }
+
+    </div>
+</div>

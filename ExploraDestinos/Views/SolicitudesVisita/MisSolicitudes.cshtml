@@ -1,0 +1,422 @@
+﻿@model IEnumerable<ExploraDestinos.Models.SolicitudVisita>
+
+@{
+    ViewData["Title"] = "Mis solicitudes";
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    .mis-solicitudes {
+        font-family: 'DM Sans', sans-serif;
+        background: #f5f7f2;
+        min-height: 85vh;
+        padding: 40px 22px 60px;
+    }
+
+    .solicitudes-container {
+        max-width: 1150px;
+        margin: auto;
+    }
+
+    .solicitudes-header {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+        .solicitudes-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 800;
+            color: #073b30;
+        }
+
+        .solicitudes-header p {
+            color: #718078;
+            margin-top: 8px;
+        }
+
+    .mensaje {
+        padding: 14px 18px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    .mensaje-exito {
+        background: #dcefe4;
+        color: #145b3c;
+    }
+
+    .mensaje-error {
+        background: #fce5e2;
+        color: #a52c25;
+    }
+
+    .solicitud-card {
+        background: white;
+        border-radius: 18px;
+        padding: 24px;
+        margin-bottom: 20px;
+        box-shadow: 0 8px 25px rgba(7, 59, 48, .07);
+        border: 1px solid #edf1ed;
+    }
+
+    .solicitud-superior {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+
+        .solicitud-superior h2 {
+            font-family: 'Playfair Display', serif;
+            color: #073b30;
+            font-size: 23px;
+            margin: 0;
+        }
+
+    .estado {
+        padding: 8px 15px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .pendiente {
+        background: #fff1d5;
+        color: #95600a;
+    }
+
+    .aprobada {
+        background: #dcefe4;
+        color: #17613e;
+    }
+
+    .rechazada {
+        background: #fce5e2;
+        color: #ad342b;
+    }
+
+    .cancelada {
+        background: #e8e9eb;
+        color: #535b62;
+    }
+
+    .solicitud-datos {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .dato {
+        background: #f7f9f6;
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+        .dato small {
+            display: block;
+            color: #78847d;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .dato strong {
+            color: #24483b;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+    .solicitud-mensaje {
+        margin-top: 17px;
+        padding: 15px;
+        background: #f7f9f6;
+        border-radius: 12px;
+        color: #52665b;
+        font-size: 14px;
+    }
+
+    .acciones {
+        margin-top: 20px;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .btn-cancelar,
+    .btn-editar,
+    .btn-pagar {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 11px 18px;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        transition: .2s;
+    }
+
+    .btn-cancelar {
+        background: #fff0ed;
+        color: #b43c30;
+        border: 1px solid #f4d2cc;
+    }
+
+        .btn-cancelar:hover {
+            background: #f8dcd6;
+            color: #a52c25;
+        }
+
+    .btn-editar {
+        background: #e2eee5;
+        color: #145b3c;
+        border: 1px solid #c8dfcf;
+    }
+
+        .btn-editar:hover {
+            background: #cce5d5;
+            color: #103a32;
+            transform: translateY(-2px);
+        }
+
+    .btn-pagar {
+        background: #073b30;
+        color: white;
+        border: 1px solid #073b30;
+    }
+
+        .btn-pagar:hover {
+            background: #24664f;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .sin-solicitudes {
+        text-align: center;
+        background: white;
+        border-radius: 20px;
+        padding: 55px 25px;
+        box-shadow: 0 8px 25px rgba(7, 59, 48, .06);
+    }
+
+        .sin-solicitudes h2 {
+            font-family: 'Playfair Display', serif;
+            color: #073b30;
+            font-size: 27px;
+        }
+
+        .sin-solicitudes p {
+            color: #718078;
+            margin: 12px 0 22px;
+        }
+
+    .btn-explorar {
+        display: inline-block;
+        background: #073b30;
+        color: white;
+        text-decoration: none;
+        padding: 13px 22px;
+        border-radius: 11px;
+        font-weight: 700;
+    }
+
+        .btn-explorar:hover {
+            background: #24664f;
+            color: white;
+        }
+
+    @@media (max-width: 600px) {
+        .solicitud-datos {
+            grid-template-columns: 1fr;
+        }
+
+        .solicitudes-header h1 {
+            font-size: 29px;
+        }
+
+        .solicitud-card {
+            padding: 18px;
+        }
+
+        .acciones {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .btn-cancelar,
+        .btn-editar,
+        .btn-pagar {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    }
+</style>
+
+<div class="mis-solicitudes">
+    <div class="solicitudes-container">
+
+        <div class="solicitudes-header">
+            <h1>Mis solicitudes</h1>
+            <p>Consulta el estado y los detalles de tus visitas.</p>
+        </div>
+
+        @if (TempData["Mensaje"] != null)
+        {
+            <div class="mensaje mensaje-exito">
+                @TempData["Mensaje"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="mensaje mensaje-error">
+                @TempData["Error"]
+            </div>
+        }
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="sin-solicitudes">
+                <h2>Aún no tienes solicitudes</h2>
+                <p>Explora nuestros destinos y organiza tu próxima visita.</p>
+
+                <a asp-controller="Home"
+                   asp-action="Explorar"
+                   class="btn-explorar">
+                    Explorar destinos
+                </a>
+            </div>
+        }
+        else
+        {
+            @foreach (var solicitud in Model)
+            {
+                var claseEstado = solicitud.Estado switch
+                {
+                    "Pendiente" => "pendiente",
+                    "Aprobada" => "aprobada",
+                    "Rechazada" => "rechazada",
+                    "Cancelada" => "cancelada",
+                    _ => "cancelada"
+                };
+
+                <div class="solicitud-card">
+
+                    <div class="solicitud-superior">
+                        <h2>
+                            @(solicitud.Destino?.Nombre ?? "Destino no disponible")
+                        </h2>
+
+                        <span class="estado @claseEstado">
+                            @solicitud.Estado
+                        </span>
+                    </div>
+
+                    <div class="solicitud-datos">
+
+                        <div class="dato">
+                            <small>Nombre del visitante</small>
+                            <strong>@solicitud.NombreVisitante</strong>
+                        </div>
+
+                        <div class="dato">
+                            <small>Correo electrónico</small>
+                            <strong>@solicitud.Correo</strong>
+                        </div>
+
+                        <div class="dato">
+                            <small>Fecha de visita</small>
+                            <strong>
+                                @(solicitud.FechaVisita?.ToString("dd/MM/yyyy HH:mm") ?? "Sin fecha")
+                            </strong>
+                        </div>
+
+                        <div class="dato">
+                            <small>Cantidad de personas</small>
+                            <strong>@solicitud.CantidadPersonas personas</strong>
+                        </div>
+
+                        <div class="dato">
+                            <small>Fecha de solicitud</small>
+                            <strong>
+                                @solicitud.FechaSolicitud.ToString("dd/MM/yyyy HH:mm")
+                            </strong>
+                        </div>
+
+                        <div class="dato">
+                            <small>Teléfono</small>
+                            <strong>@solicitud.Telefono</strong>
+                        </div>
+
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(solicitud.Mensaje))
+                    {
+                        <div class="solicitud-mensaje">
+                            <strong>Mensaje:</strong>
+                            @solicitud.Mensaje
+                        </div>
+                    }
+
+                    @if (solicitud.Estado == "Pendiente")
+                    {
+                        <div class="acciones">
+
+                            <a asp-controller="SolicitudesVisita"
+                               asp-action="Editar"
+                               asp-route-id="@solicitud.Id"
+                               class="btn-editar">
+                                ✏️ Editar solicitud
+                            </a>
+
+                            <form asp-controller="SolicitudesVisita"
+                                  asp-action="Cancelar"
+                                  method="post"
+                                  onsubmit="return confirm('¿Deseas cancelar esta solicitud?');">
+
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@solicitud.Id">
+
+                                <button type="submit" class="btn-cancelar">
+                                    Cancelar solicitud
+                                </button>
+
+                            </form>
+
+                        </div>
+                    }
+
+                    @if (solicitud.Estado == "Aprobada")
+                    {
+                        <div class="acciones">
+
+                            <a asp-controller="Pagos"
+                               asp-action="Registrar"
+                               asp-route-solicitudId="@solicitud.Id"
+                               class="btn-pagar">
+                                💳 Realizar pago
+                            </a>
+
+                        </div>
+                    }
+
+                </div>
+            }
+        }
+
+    </div>
+</div>

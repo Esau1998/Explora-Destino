@@ -1,0 +1,311 @@
+﻿@model ExploraDestinos.Models.Pais
+
+@{
+    ViewData["Title"] = "Desactivar país";
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    .eliminar-pais-page {
+        min-height: 100vh;
+        padding: 45px 20px 65px;
+        font-family: 'DM Sans', sans-serif;
+        background: linear-gradient(135deg, rgba(240,248,242,.94), rgba(230,241,234,.88)), url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        color: #263b32;
+    }
+
+    .eliminar-pais-container {
+        max-width: 720px;
+        margin: 0 auto;
+        animation: aparecer .6s ease;
+    }
+
+    .volver-inicio {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 17px;
+        border-radius: 30px;
+        color: #176b52;
+        background: rgba(255,255,255,.85);
+        text-decoration: none;
+        font-weight: 700;
+        box-shadow: 0 5px 18px rgba(20,70,50,.08);
+        transition: all .25s ease;
+        margin-bottom: 22px;
+    }
+
+        .volver-inicio:hover {
+            background: #176b52;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+    .eliminar-pais-card {
+        background: rgba(255,255,255,.95);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255,255,255,.8);
+        border-radius: 24px;
+        padding: 35px;
+        box-shadow: 0 15px 40px rgba(25,70,50,.12);
+    }
+
+    .icono-advertencia {
+        width: 68px;
+        height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 20px;
+        background: #fff2df;
+        color: #c17b22;
+        font-size: 2rem;
+        margin-bottom: 20px;
+    }
+
+    .eliminar-pais-card h1 {
+        font-family: 'Playfair Display', serif;
+        font-weight: 800;
+        font-size: clamp(1.8rem, 4vw, 2.4rem);
+        color: #104b3b;
+        margin-bottom: 10px;
+    }
+
+    .subtitulo {
+        color: #687a6e;
+        margin-bottom: 25px;
+        line-height: 1.7;
+    }
+
+    .advertencia {
+        display: flex;
+        gap: 13px;
+        padding: 17px;
+        border-radius: 14px;
+        background: #fff7e9;
+        border: 1px solid #f3dfb9;
+        color: #805a20;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    .advertencia-icono {
+        font-size: 1.3rem;
+        flex-shrink: 0;
+    }
+
+    .pais-informacion {
+        padding: 23px;
+        border-radius: 17px;
+        background: #f3f8f4;
+        border: 1px solid #e0ebe2;
+        margin-bottom: 25px;
+    }
+
+        .pais-informacion h3 {
+            font-family: 'Playfair Display', serif;
+            color: #176b52;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 18px;
+        }
+
+    .dato-pais {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 11px 0;
+        border-bottom: 1px solid #e0eae2;
+        color: #596b5e;
+    }
+
+        .dato-pais:last-child {
+            border-bottom: none;
+        }
+
+        .dato-pais strong {
+            color: #344d40;
+        }
+
+    .acciones {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    .btn-desactivar {
+        background: #c64b43;
+        color: white;
+        border: none;
+        border-radius: 11px;
+        padding: 12px 21px;
+        font-weight: 700;
+        transition: all .25s ease;
+        box-shadow: 0 6px 16px rgba(198,75,67,.17);
+    }
+
+        .btn-desactivar:hover {
+            background: #a93630;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(198,75,67,.23);
+        }
+
+    .btn-cancelar {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #cbd9cf;
+        color: #52665a;
+        background: white;
+        border-radius: 11px;
+        padding: 12px 23px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all .25s ease;
+    }
+
+        .btn-cancelar:hover {
+            background: #e9f4ee;
+            color: #176b52;
+            transform: translateY(-2px);
+        }
+
+    @@keyframes aparecer {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@media (max-width: 600px) {
+        .eliminar-pais-page {
+            padding: 25px 12px 45px;
+        }
+
+        .eliminar-pais-card {
+            padding: 23px 18px;
+        }
+
+        .dato-pais {
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .acciones > * {
+            width: 100%;
+            text-align: center;
+        }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .eliminar-pais-container {
+            animation: none;
+        }
+
+        .volver-inicio,
+        .btn-desactivar,
+        .btn-cancelar {
+            transition: none;
+        }
+    }
+</style>
+
+<div class="eliminar-pais-page">
+    <div class="eliminar-pais-container">
+
+        <a asp-controller="Home" asp-action="Index" class="volver-inicio">
+            ← Volver al inicio
+        </a>
+
+        <div class="eliminar-pais-card">
+
+            <div class="icono-advertencia">
+                ⚠
+            </div>
+
+            <h1>Desactivar país</h1>
+
+            <p class="subtitulo">
+                Confirma si deseas cambiar el estado de este país.
+                Revisa su información antes de continuar.
+            </p>
+
+            <div class="advertencia">
+                <span class="advertencia-icono">ⓘ</span>
+                <div>
+                    <strong>Importante:</strong>
+                    El país dejará de estar disponible para nuevos registros,
+                    pero su información no será eliminada de la base de datos.
+                </div>
+            </div>
+
+            <div class="pais-informacion">
+
+                <h3>🌎 @Model.Nombre</h3>
+
+                <div class="dato-pais">
+                    <strong>Continente</strong>
+                    <span>@(string.IsNullOrWhiteSpace(Model.Continente) ? "No especificado" : Model.Continente)</span>
+                </div>
+
+                <div class="dato-pais">
+                    <strong>Capital</strong>
+                    <span>@(string.IsNullOrWhiteSpace(Model.Capital) ? "No especificada" : Model.Capital)</span>
+                </div>
+
+                <div class="dato-pais">
+                    <strong>Idioma oficial</strong>
+                    <span>@(string.IsNullOrWhiteSpace(Model.IdiomaOficial) ? "No especificado" : Model.IdiomaOficial)</span>
+                </div>
+
+                <div class="dato-pais">
+                    <strong>Estado actual</strong>
+                    <span>
+                        @if (Model.Activo)
+                        {
+                            <span class="text-success fw-bold">Activo</span>
+                        }
+                        else
+                        {
+                            <span class="text-secondary fw-bold">Inactivo</span>
+                        }
+                    </span>
+                </div>
+
+            </div>
+
+            <form asp-action="Eliminar" method="post">
+
+                <input type="hidden" asp-for="Id" />
+
+                <div class="acciones">
+
+                    <button type="submit" class="btn-desactivar"
+                            onclick="return confirm('¿Estás seguro de que deseas desactivar este país?');">
+                        ⚠ Sí, desactivar país
+                    </button>
+
+                    <a asp-action="Index" class="btn-cancelar">
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>

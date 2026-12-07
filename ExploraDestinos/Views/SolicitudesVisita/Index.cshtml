@@ -1,0 +1,406 @@
+﻿@model IEnumerable<ExploraDestinos.Models.SolicitudVisita>
+
+@{
+    ViewData["Title"] = "Gestionar solicitudes";
+
+    var total = Model?.Count() ?? 0;
+    var pendientes = Model?.Count(s => s.Estado == "Pendiente") ?? 0;
+    var aprobadas = Model?.Count(s => s.Estado == "Aprobada") ?? 0;
+    var rechazadas = Model?.Count(s => s.Estado == "Rechazada") ?? 0;
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    .admin-solicitudes {
+        font-family: 'DM Sans', sans-serif;
+        background: #f5f7f2;
+        min-height: 85vh;
+        padding: 35px 22px 60px;
+    }
+
+    .admin-container {
+        max-width: 1250px;
+        margin: auto;
+    }
+
+    .admin-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+        .admin-header h1 {
+            font-family: 'Playfair Display', serif;
+            color: #073b30;
+            font-size: 36px;
+            font-weight: 800;
+        }
+
+        .admin-header p {
+            color: #718078;
+        }
+
+    .resumen-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-bottom: 28px;
+    }
+
+    .resumen-card {
+        background: white;
+        padding: 22px;
+        border-radius: 16px;
+        box-shadow: 0 7px 22px rgba(7, 59, 48, .06);
+        border: 1px solid #edf1ed;
+    }
+
+        .resumen-card small {
+            color: #718078;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .resumen-card h2 {
+            color: #073b30;
+            font-size: 30px;
+            font-weight: 800;
+            margin: 8px 0 0;
+        }
+
+    .admin-mensaje {
+        padding: 14px 18px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    .mensaje-exito {
+        background: #dcefe4;
+        color: #145b3c;
+    }
+
+    .mensaje-error {
+        background: #fce5e2;
+        color: #a52c25;
+    }
+
+    .tabla-contenedor {
+        background: white;
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: 0 8px 25px rgba(7, 59, 48, .06);
+        overflow-x: auto;
+    }
+
+    .tabla-encabezado {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+        .tabla-encabezado h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: #073b30;
+            margin: 0;
+        }
+
+    .tabla-solicitudes {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 950px;
+    }
+
+        .tabla-solicitudes th {
+            background: #edf4ef;
+            color: #315547;
+            padding: 14px 12px;
+            font-size: 12px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .tabla-solicitudes td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #edf1ed;
+            color: #52665b;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        .tabla-solicitudes tr:hover td {
+            background: #fbfcfa;
+        }
+
+    .visitante-nombre {
+        color: #073b30;
+        font-weight: 800;
+    }
+
+    .estado {
+        display: inline-block;
+        padding: 7px 12px;
+        border-radius: 30px;
+        font-size: 11px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .pendiente {
+        background: #fff1d5;
+        color: #95600a;
+    }
+
+    .aprobada {
+        background: #dcefe4;
+        color: #17613e;
+    }
+
+    .rechazada {
+        background: #fce5e2;
+        color: #ad342b;
+    }
+
+    .cancelada {
+        background: #e8e9eb;
+        color: #535b62;
+    }
+
+    .acciones {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+    }
+
+    .btn-aprobar,
+    .btn-rechazar {
+        border: none;
+        border-radius: 8px;
+        padding: 9px 11px;
+        font-size: 11px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .btn-aprobar {
+        background: #dcefe4;
+        color: #17613e;
+    }
+
+        .btn-aprobar:hover {
+            background: #c5e5d1;
+        }
+
+    .btn-rechazar {
+        background: #fce5e2;
+        color: #ad342b;
+    }
+
+        .btn-rechazar:hover {
+            background: #f5d1cc;
+        }
+
+    .sin-resultados {
+        text-align: center;
+        padding: 45px 20px;
+        color: #718078;
+    }
+
+        .sin-resultados h3 {
+            font-family: 'Playfair Display', serif;
+            color: #073b30;
+        }
+
+    @@media (max-width: 850px) {
+        .resumen-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .resumen-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .admin-header h1 {
+            font-size: 29px;
+        }
+
+        .tabla-contenedor {
+            padding: 13px;
+        }
+    }
+</style>
+
+<div class="admin-solicitudes">
+    <div class="admin-container">
+
+        <div class="admin-header">
+            <h1>Gestión de solicitudes</h1>
+            <p>Administra las solicitudes de visita de los usuarios de ExploraDestinos.</p>
+        </div>
+
+        @if (TempData["Mensaje"] != null)
+        {
+            <div class="admin-mensaje mensaje-exito">
+                @TempData["Mensaje"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="admin-mensaje mensaje-error">
+                @TempData["Error"]
+            </div>
+        }
+
+        <div class="resumen-grid">
+            <div class="resumen-card">
+                <small>TOTAL DE SOLICITUDES</small>
+                <h2>@total</h2>
+            </div>
+
+            <div class="resumen-card">
+                <small>PENDIENTES</small>
+                <h2>@pendientes</h2>
+            </div>
+
+            <div class="resumen-card">
+                <small>APROBADAS</small>
+                <h2>@aprobadas</h2>
+            </div>
+
+            <div class="resumen-card">
+                <small>RECHAZADAS</small>
+                <h2>@rechazadas</h2>
+            </div>
+        </div>
+
+        <div class="tabla-contenedor">
+
+            <div class="tabla-encabezado">
+                <h2>Solicitudes recibidas</h2>
+                <span>Registros: @total</span>
+            </div>
+
+            @if (Model == null || !Model.Any())
+            {
+                <div class="sin-resultados">
+                    <h3>Aún no hay solicitudes</h3>
+                    <p>Cuando los visitantes soliciten una visita, aparecerá aquí.</p>
+                </div>
+            }
+            else
+            {
+                <table class="tabla-solicitudes">
+                    <thead>
+                        <tr>
+                            <th>Visitante</th>
+                            <th>Contacto</th>
+                            <th>Destino</th>
+                            <th>Fecha de visita</th>
+                            <th>Personas</th>
+                            <th>Solicitud</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var solicitud in Model)
+                        {
+                            var claseEstado = solicitud.Estado switch
+                            {
+                                "Pendiente" => "pendiente",
+                                "Aprobada" => "aprobada",
+                                "Rechazada" => "rechazada",
+                                "Cancelada" => "cancelada",
+                                _ => "cancelada"
+                            };
+
+                            <tr>
+                                <td>
+                                    <span class="visitante-nombre">
+                                        @solicitud.NombreVisitante
+                                    </span>
+                                </td>
+
+                                <td>
+                                    @solicitud.Correo<br>
+                                    @solicitud.Telefono
+                                </td>
+
+                                <td>
+                                    <strong>
+                                        @(solicitud.Destino?.Nombre ?? "No disponible")
+                                    </strong>
+                                    <br>
+                                    @(solicitud.Destino?.Ciudad ?? "")
+                                </td>
+
+                                <td>
+                                    @(solicitud.FechaVisita?.ToString("dd/MM/yyyy HH:mm") ?? "Sin fecha")
+                                </td>
+
+                                <td>
+                                    @solicitud.CantidadPersonas
+                                </td>
+
+                                <td>
+                                    @solicitud.FechaSolicitud.ToString("dd/MM/yyyy")
+                                </td>
+
+                                <td>
+                                    <span class="estado @claseEstado">
+                                        @solicitud.Estado
+                                    </span>
+                                </td>
+
+                                <td>
+                                    @if (solicitud.Estado == "Pendiente")
+                                    {
+                                        <div class="acciones">
+                                            <form asp-action="Aprobar"
+                                                  method="post"
+                                                  asp-route-id="@solicitud.Id">
+                                                @Html.AntiForgeryToken()
+
+                                                <button type="submit"
+                                                        class="btn-aprobar">
+                                                    Aprobar
+                                                </button>
+                                            </form>
+
+                                            <form asp-action="Rechazar"
+                                                  method="post"
+                                                  asp-route-id="@solicitud.Id">
+                                                @Html.AntiForgeryToken()
+
+                                                <button type="submit"
+                                                        class="btn-rechazar">
+                                                    Rechazar
+                                                </button>
+                                            </form>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span>Sin acciones</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+
+        </div>
+    </div>
+</div>

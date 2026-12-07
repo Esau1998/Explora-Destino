@@ -1,0 +1,182 @@
+﻿
+@model ExploraDestinos.Controllers.RegistroViewModel
+
+@{
+    ViewData["Title"] = "Crear cuenta";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crear cuenta | Explora Destinos</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 15px;
+            background: linear-gradient(135deg, #e8f4f1, #f5f7fa);
+            font-family: Arial, sans-serif;
+        }
+
+        .registro-contenedor {
+            width: 100%;
+            max-width: 470px;
+            padding: 38px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 12px 35px rgba(0,0,0,.09);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #174b43;
+            font-weight: 700;
+        }
+
+        .descripcion {
+            text-align: center;
+            color: #777;
+            margin-bottom: 28px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #344b47;
+        }
+
+        .form-control {
+            padding: 12px;
+            border-radius: 9px;
+        }
+
+        .btn-registro {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 9px;
+            background: #176b5b;
+            color: white;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        .btn-registro:hover {
+            background: #105447;
+        }
+
+        .enlace {
+            text-align: center;
+            margin-top: 22px;
+            color: #666;
+        }
+
+        .enlace a {
+            color: #176b5b;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .text-danger {
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="registro-contenedor">
+        <div class="logo">🌎</div>
+
+        <h2>Crear cuenta</h2>
+        <p class="descripcion">
+            Únete a Explora Destinos y descubre nuevos lugares.
+        </p>
+
+        <form asp-controller="Cuenta"
+              asp-action="Registro"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="NombreCompleto" class="form-label">
+                    Nombre completo
+                </label>
+
+                <input asp-for="NombreCompleto"
+                       class="form-control"
+                       placeholder="Escribe tu nombre" />
+
+                <span asp-validation-for="NombreCompleto"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Correo" class="form-label">
+                    Correo electrónico
+                </label>
+
+                <input asp-for="Correo"
+                       class="form-control"
+                       type="email"
+                       placeholder="correo@ejemplo.com" />
+
+                <span asp-validation-for="Correo"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Contrasena" class="form-label">
+                    Contraseña
+                </label>
+
+                <input asp-for="Contrasena"
+                       class="form-control"
+                       type="password"
+                       placeholder="Crea una contraseña" />
+
+                <span asp-validation-for="Contrasena"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn-registro">
+                Crear mi cuenta
+            </button>
+        </form>
+
+        <div class="enlace">
+            ¿Ya tienes una cuenta?
+            <a asp-controller="Cuenta" asp-action="IniciarSesion">
+                Inicia sesión
+            </a>
+        </div>
+
+        <div class="enlace">
+            <a asp-controller="Home" asp-action="Index">
+                Volver al inicio
+            </a>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+</body>
+</html>

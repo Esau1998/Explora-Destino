@@ -1,0 +1,467 @@
+﻿@model ExploraDestinos.Models.Pais
+
+@{
+    ViewData["Title"] = "Registrar país";
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    .pais-form-page {
+        min-height: 100vh;
+        padding: 45px 20px 65px;
+        font-family: 'DM Sans', sans-serif;
+        background: linear-gradient(135deg, rgba(240,248,242,.94), rgba(230,241,234,.88)), url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        color: #263b32;
+    }
+
+    .pais-form-container {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .pais-form-header {
+        margin-bottom: 28px;
+        animation: aparecer .6s ease;
+    }
+
+        .pais-form-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 800;
+            color: #104b3b;
+            margin: 18px 0 8px;
+        }
+
+        .pais-form-header p {
+            color: #62766a;
+            font-size: 1rem;
+        }
+
+    .volver-inicio {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 17px;
+        border-radius: 30px;
+        color: #176b52;
+        background: rgba(255,255,255,.8);
+        text-decoration: none;
+        font-weight: 700;
+        box-shadow: 0 5px 18px rgba(20,70,50,.08);
+        transition: all .25s ease;
+    }
+
+        .volver-inicio:hover {
+            background: #176b52;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+    .pais-form-card {
+        background: rgba(255,255,255,.94);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255,255,255,.8);
+        border-radius: 22px;
+        padding: 30px;
+        margin-bottom: 22px;
+        box-shadow: 0 12px 35px rgba(25,70,50,.09);
+        animation: aparecer .6s ease both;
+    }
+
+        .pais-form-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: #176b52;
+            font-size: 1.35rem;
+            margin-bottom: 24px;
+        }
+
+    .pais-form-page .form-label {
+        color: #344d40;
+        font-weight: 700;
+        font-size: .9rem;
+        margin-bottom: 8px;
+    }
+
+    .pais-form-page .form-control {
+        border: 1px solid #dce8df;
+        border-radius: 11px;
+        padding: 12px 14px;
+        background: #fbfdfb;
+        color: #263b32;
+        transition: all .25s ease;
+    }
+
+        .pais-form-page .form-control:focus {
+            border-color: #4b9b78;
+            box-shadow: 0 0 0 4px rgba(23,107,82,.11);
+            background: white;
+        }
+
+    .pais-form-page textarea.form-control {
+        resize: vertical;
+        min-height: 95px;
+    }
+
+    .pais-imagen-preview {
+        margin-top: 15px;
+        padding: 15px;
+        border: 1px dashed #b9d4c2;
+        border-radius: 15px;
+        background: #f5faf6;
+    }
+
+        .pais-imagen-preview img {
+            display: none;
+            width: 100%;
+            max-width: 420px;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 5px 18px rgba(20,60,40,.12);
+        }
+
+        .pais-imagen-preview .preview-vacio {
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 8px;
+            color: #718078;
+            text-align: center;
+            font-size: 13px;
+        }
+
+            .pais-imagen-preview .preview-vacio span {
+                font-size: 35px;
+            }
+
+        .pais-imagen-preview .preview-error {
+            display: none;
+            color: #b64c43;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+    .pais-form-page .form-check-input {
+        width: 2.8em;
+        height: 1.4em;
+        cursor: pointer;
+    }
+
+        .pais-form-page .form-check-input:checked {
+            background-color: #176b52;
+            border-color: #176b52;
+        }
+
+    .pais-form-page .form-check-label {
+        color: #344d40;
+        font-weight: 600;
+        margin-left: 8px;
+        cursor: pointer;
+    }
+
+    .btn-explora {
+        background: linear-gradient(135deg, #176b52, #104b3b);
+        color: white;
+        border: none;
+        border-radius: 11px;
+        padding: 12px 23px;
+        font-weight: 700;
+        transition: all .25s ease;
+        box-shadow: 0 6px 16px rgba(23,107,82,.2);
+    }
+
+        .btn-explora:hover {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(23,107,82,.28);
+        }
+
+    .btn-cancelar {
+        border: 1px solid #cbd9cf;
+        color: #52665a;
+        background: rgba(255,255,255,.85);
+        border-radius: 11px;
+        padding: 12px 23px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all .25s ease;
+    }
+
+        .btn-cancelar:hover {
+            background: #e9f4ee;
+            color: #176b52;
+            transform: translateY(-2px);
+        }
+
+    .validation-summary-errors {
+        background: #fff0f0;
+        border: 1px solid #f1caca;
+        color: #a52d2d;
+        border-radius: 12px;
+        padding: 14px 18px;
+        margin-bottom: 20px;
+    }
+
+    .field-validation-error {
+        display: block;
+        font-size: .82rem;
+        margin-top: 5px;
+    }
+
+    .form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    @@keyframes aparecer {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@media (max-width: 600px) {
+        .pais-form-page {
+            padding: 25px 12px 45px;
+        }
+
+        .pais-form-card {
+            padding: 21px 17px;
+        }
+
+        .form-actions > * {
+            width: 100%;
+            text-align: center;
+        }
+
+        .pais-imagen-preview img {
+            height: 190px;
+        }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .pais-form-header,
+        .pais-form-card {
+            animation: none;
+        }
+
+        .volver-inicio,
+        .btn-explora,
+        .btn-cancelar {
+            transition: none;
+        }
+    }
+</style>
+
+<div class="pais-form-page">
+    <div class="pais-form-container">
+
+        <div class="pais-form-header">
+            <a asp-controller="Home" asp-action="Index" class="volver-inicio">
+                ← Volver al inicio
+            </a>
+
+            <h1>Registrar país</h1>
+            <p>Agrega la información general, cultural y turística de un nuevo país.</p>
+        </div>
+
+        <form asp-action="Crear" method="post">
+
+            <div asp-validation-summary="ModelOnly"></div>
+
+            <div class="pais-form-card">
+                <h4>🌎 Información general</h4>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <label asp-for="Nombre" class="form-label">Nombre del país *</label>
+                        <input asp-for="Nombre" class="form-control" placeholder="Ej. México" />
+                        <span asp-validation-for="Nombre" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Continente" class="form-label">Continente</label>
+                        <input asp-for="Continente" class="form-control" placeholder="Ej. América" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Capital" class="form-label">Capital</label>
+                        <input asp-for="Capital" class="form-control" placeholder="Nombre de la capital" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="IdiomaOficial" class="form-label">Idioma oficial</label>
+                        <input asp-for="IdiomaOficial" class="form-control" placeholder="Idioma oficial" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Moneda" class="form-label">Moneda</label>
+                        <input asp-for="Moneda" class="form-control" placeholder="Moneda del país" />
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="ImagenUrl" class="form-label">URL de imagen del país</label>
+                        <input asp-for="ImagenUrl"
+                               id="ImagenUrl"
+                               class="form-control"
+                               placeholder="Pega aquí el enlace directo de la fotografía" />
+                        <span asp-validation-for="ImagenUrl" class="text-danger"></span>
+
+                        <div class="pais-imagen-preview">
+                            <div class="preview-vacio" id="previewVacio">
+                                <span>🌄</span>
+                                <strong>Vista previa de la fotografía</strong>
+                                <span>Pega una URL para visualizar la imagen aquí.</span>
+                            </div>
+
+                            <img id="previewImagen" alt="Vista previa del país" />
+
+                            <div class="preview-error" id="previewError">
+                                No se pudo cargar la imagen. Comprueba que el enlace sea directo y válido.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="Descripcion" class="form-label">Descripción general</label>
+                        <textarea asp-for="Descripcion" class="form-control" rows="4"
+                                  placeholder="Describe brevemente este país..."></textarea>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="pais-form-card">
+                <h4>🏛️ Cultura y patrimonio</h4>
+
+                <div class="row g-4">
+
+                    <div class="col-12">
+                        <label asp-for="Cultura" class="form-label">Cultura</label>
+                        <textarea asp-for="Cultura" class="form-control" rows="3"
+                                  placeholder="Información sobre la cultura..."></textarea>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="Patrimonio" class="form-label">Historia y patrimonio</label>
+                        <textarea asp-for="Patrimonio" class="form-control" rows="3"
+                                  placeholder="Historia y lugares patrimoniales..."></textarea>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="Tradiciones" class="form-label">Tradiciones</label>
+                        <textarea asp-for="Tradiciones" class="form-control" rows="3"
+                                  placeholder="Tradiciones del país..."></textarea>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="Costumbres" class="form-label">Costumbres</label>
+                        <textarea asp-for="Costumbres" class="form-control" rows="3"
+                                  placeholder="Costumbres de sus habitantes..."></textarea>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="Festividades" class="form-label">Festividades</label>
+                        <textarea asp-for="Festividades" class="form-control" rows="3"
+                                  placeholder="Fiestas y celebraciones importantes..."></textarea>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="Gastronomia" class="form-label">Gastronomía</label>
+                        <textarea asp-for="Gastronomia" class="form-control" rows="3"
+                                  placeholder="Comidas típicas y gastronomía..."></textarea>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="pais-form-card">
+                <h4>⚙️ Estado del país</h4>
+
+                <div class="form-check form-switch">
+                    <input asp-for="Activo" class="form-check-input" checked />
+                    <label asp-for="Activo" class="form-check-label">
+                        País activo
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-explora">
+                    ✓ Registrar país
+                </button>
+
+                <a asp-action="Index" class="btn-cancelar">
+                    Cancelar
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const campoUrl = document.getElementById("ImagenUrl");
+        const imagen = document.getElementById("previewImagen");
+        const vacio = document.getElementById("previewVacio");
+        const error = document.getElementById("previewError");
+
+        if (!campoUrl || !imagen || !vacio || !error) return;
+
+        function actualizarVistaPrevia() {
+            const url = campoUrl.value.trim();
+
+            error.style.display = "none";
+
+            if (!url) {
+                imagen.style.display = "none";
+                vacio.style.display = "flex";
+                imagen.removeAttribute("src");
+                return;
+            }
+
+            imagen.style.display = "none";
+            vacio.style.display = "none";
+            imagen.src = url;
+        }
+
+        imagen.addEventListener("load", function () {
+            imagen.style.display = "block";
+            vacio.style.display = "none";
+            error.style.display = "none";
+        });
+
+        imagen.addEventListener("error", function () {
+            imagen.style.display = "none";
+            vacio.style.display = "none";
+            error.style.display = "block";
+        });
+
+        campoUrl.addEventListener("input", actualizarVistaPrevia);
+        campoUrl.addEventListener("change", actualizarVistaPrevia);
+
+        actualizarVistaPrevia();
+    });
+</script>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

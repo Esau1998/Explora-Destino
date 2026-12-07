@@ -1,0 +1,534 @@
+﻿@model IEnumerable<ExploraDestinos.Models.Pais>
+
+@{
+    ViewData["Title"] = "Gestión de países";
+
+    var paises = Model?.ToList() ?? new List<ExploraDestinos.Models.Pais>();
+    var totalPaises = paises.Count;
+    var paisesActivos = paises.Count(p => p.Activo);
+    var paisesInactivos = paises.Count(p => !p.Activo);
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    .paises-admin {
+        --verde: #176b52;
+        --verde-oscuro: #104b3b;
+        --verde-claro: #e9f4ee;
+        --texto: #263b32;
+        min-height: 100vh;
+        padding: 35px 25px 55px;
+        font-family: 'DM Sans', sans-serif;
+        color: var(--texto);
+        background: linear-gradient(135deg, rgba(244,249,245,.96), rgba(232,242,235,.92)), url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+
+        .paises-admin .contenido {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .paises-admin .encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .paises-admin .subtitulo {
+            color: var(--verde);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .paises-admin h1 {
+            color: var(--verde-oscuro);
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 4vw, 43px);
+            font-weight: 800;
+            margin: 8px 0;
+        }
+
+        .paises-admin .descripcion {
+            color: #64756b;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .paises-admin .btn-nuevo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 13px 22px;
+            color: white;
+            background: linear-gradient(135deg, #237c5e, #12553f);
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 7px 18px rgba(23,107,82,.20);
+            transition: all .25s ease;
+        }
+
+            .paises-admin .btn-nuevo:hover {
+                color: white;
+                transform: translateY(-3px);
+                box-shadow: 0 11px 25px rgba(23,107,82,.28);
+            }
+
+        .paises-admin .estadisticas {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .paises-admin .estadistica {
+            background: rgba(255,255,255,.91);
+            border: 1px solid rgba(255,255,255,.8);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 8px 25px rgba(24,66,47,.07);
+        }
+
+            .paises-admin .estadistica span {
+                display: block;
+                color: #718078;
+                font-size: 12px;
+                font-weight: 700;
+                margin-bottom: 9px;
+            }
+
+            .paises-admin .estadistica strong {
+                color: var(--verde-oscuro);
+                font-family: 'Playfair Display', serif;
+                font-size: 32px;
+            }
+
+        .paises-admin .panel {
+            background: rgba(255,255,255,.94);
+            border: 1px solid rgba(255,255,255,.85);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 12px 35px rgba(24,66,47,.09);
+        }
+
+        .paises-admin .panel-cabecera {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .paises-admin .panel h2 {
+            color: var(--verde-oscuro);
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            margin: 0;
+        }
+
+        .paises-admin .buscador {
+            width: 270px;
+            max-width: 100%;
+            padding: 11px 15px;
+            border: 1px solid #dce8df;
+            border-radius: 11px;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+        }
+
+            .paises-admin .buscador:focus {
+                border-color: var(--verde);
+                box-shadow: 0 0 0 3px rgba(23,107,82,.10);
+            }
+
+        .paises-admin .tabla-contenedor {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .paises-admin table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        .paises-admin thead {
+            background: #edf5ef;
+        }
+
+        .paises-admin th {
+            padding: 15px 13px;
+            color: #426453;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+        }
+
+        .paises-admin td {
+            padding: 13px;
+            border-bottom: 1px solid #edf1ed;
+            color: #52645a;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        .paises-admin tbody tr:hover {
+            background: #f7faf7;
+        }
+
+        .paises-admin .nombre-pais {
+            color: var(--verde-oscuro);
+            font-weight: 800;
+        }
+
+        .paises-admin .imagen-pais {
+            width: 85px;
+            height: 62px;
+            object-fit: cover;
+            border-radius: 11px;
+            border: 2px solid #e1ece4;
+            box-shadow: 0 3px 9px rgba(20,60,40,.10);
+            display: block;
+            transition: transform .25s ease;
+        }
+
+            .paises-admin .imagen-pais:hover {
+                transform: scale(1.08);
+            }
+
+        .paises-admin .sin-imagen {
+            width: 85px;
+            height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 3px;
+            border-radius: 11px;
+            background: #edf5ef;
+            color: #648071;
+            font-size: 10px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .paises-admin .estado {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .paises-admin .activo {
+            background: #e1f5e8;
+            color: #187343;
+        }
+
+        .paises-admin .inactivo {
+            background: #fce9e7;
+            color: #b64c43;
+        }
+
+        .paises-admin .acciones {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .paises-admin .btn-accion {
+            display: inline-block;
+            padding: 8px 11px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: .2s ease;
+        }
+
+        .paises-admin .btn-editar {
+            background: #e7f1eb;
+            color: #176b52;
+        }
+
+        .paises-admin .btn-eliminar {
+            background: #fbe9e7;
+            color: #b64c43;
+        }
+
+        .paises-admin .btn-accion:hover {
+            transform: translateY(-2px);
+            filter: brightness(.96);
+        }
+
+        .paises-admin .sin-resultados {
+            padding: 45px 20px;
+            text-align: center;
+            color: #718078;
+        }
+
+            .paises-admin .sin-resultados .icono {
+                font-size: 42px;
+                margin-bottom: 12px;
+            }
+
+            .paises-admin .sin-resultados h3 {
+                color: var(--verde-oscuro);
+                font-family: 'Playfair Display', serif;
+                font-size: 22px;
+            }
+
+        .paises-admin .mensaje {
+            padding: 13px 17px;
+            margin-bottom: 20px;
+            background: #e1f5e8;
+            color: #176b52;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .paises-admin .volver {
+            display: inline-block;
+            margin-top: 22px;
+            color: var(--verde-oscuro);
+            font-size: 13px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+            .paises-admin .volver:hover {
+                text-decoration: underline;
+            }
+
+    @@media (max-width: 750px) {
+        .paises-admin {
+            padding: 25px 14px;
+        }
+
+            .paises-admin .estadisticas {
+                grid-template-columns: 1fr;
+            }
+
+            .paises-admin .panel {
+                padding: 17px;
+            }
+
+            .paises-admin .panel-cabecera {
+                align-items: stretch;
+            }
+
+            .paises-admin .buscador {
+                width: 100%;
+            }
+    }
+</style>
+
+<div class="paises-admin">
+    <div class="contenido">
+
+        <div class="encabezado">
+            <div>
+                <div class="subtitulo">ADMINISTRACIÓN</div>
+                <h1>Gestión de países</h1>
+                <p class="descripcion">
+                    Administra los países disponibles en ExploraDestinos.
+                </p>
+            </div>
+
+            <a asp-controller="Paises" asp-action="Crear" class="btn-nuevo">
+                <span>＋</span> Agregar país
+            </a>
+        </div>
+
+        @if (TempData["Mensaje"] != null)
+        {
+            <div class="mensaje">
+                @TempData["Mensaje"]
+            </div>
+        }
+
+        <div class="estadisticas">
+            <div class="estadistica">
+                <span>🌎 Total de países</span>
+                <strong>@totalPaises</strong>
+            </div>
+
+            <div class="estadistica">
+                <span>✓ Países activos</span>
+                <strong>@paisesActivos</strong>
+            </div>
+
+            <div class="estadistica">
+                <span>○ Países inactivos</span>
+                <strong>@paisesInactivos</strong>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-cabecera">
+                <h2>Listado de países</h2>
+
+                <input type="text"
+                       id="buscarPais"
+                       class="buscador"
+                       placeholder="🔎 Buscar país..." />
+            </div>
+
+            @if (paises.Any())
+            {
+                <div class="tabla-contenedor">
+                    <table id="tablaPaises">
+                        <thead>
+                            <tr>
+                                <th>País</th>
+                                <th>Imagen</th>
+                                <th>Continente</th>
+                                <th>Capital</th>
+                                <th>Idioma</th>
+                                <th>Moneda</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var pais in paises)
+                            {
+                                <tr>
+                                    <td class="nombre-pais">@pais.Nombre</td>
+
+                                    <td>
+                                        @if (!string.IsNullOrWhiteSpace(pais.ImagenUrl))
+                                        {
+                                            <img src="@pais.ImagenUrl"
+                                                 alt="Imagen de @pais.Nombre"
+                                                 class="imagen-pais"
+                                                 loading="lazy"
+                                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+
+                                            <div class="sin-imagen" style="display:none;">
+                                                <span>🌎</span>
+                                                <span>No disponible</span>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="sin-imagen">
+                                                <span>🌎</span>
+                                                <span>Sin imagen</span>
+                                            </div>
+                                        }
+                                    </td>
+
+                                    <td>@pais.Continente</td>
+                                    <td>@pais.Capital</td>
+                                    <td>@pais.IdiomaOficial</td>
+                                    <td>@pais.Moneda</td>
+
+                                    <td>
+                                        @if (pais.Activo)
+                                        {
+                                            <span class="estado activo">Activo</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="estado inactivo">Inactivo</span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        <div class="acciones">
+                                            <a asp-controller="Paises"
+                                               asp-action="Editar"
+                                               asp-route-id="@pais.Id"
+                                               class="btn-accion btn-editar">
+                                                Editar
+                                            </a>
+
+                                            <a asp-controller="Paises"
+                                               asp-action="Eliminar"
+                                               asp-route-id="@pais.Id"
+                                               class="btn-accion btn-eliminar">
+                                                Desactivar
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="sinResultados" class="sin-resultados" style="display:none;">
+                    <div class="icono">🔎</div>
+                    <h3>No se encontraron países</h3>
+                    <p>Prueba con otro nombre de búsqueda.</p>
+                </div>
+            }
+            else
+            {
+                <div class="sin-resultados">
+                    <div class="icono">🌎</div>
+                    <h3>Aún no hay países registrados</h3>
+                    <p>Agrega tu primer país para comenzar a organizar los destinos.</p>
+
+                    <a asp-controller="Paises"
+                       asp-action="Crear"
+                       class="btn-nuevo"
+                       style="margin-top:15px;">
+                        ＋ Agregar primer país
+                    </a>
+                </div>
+            }
+        </div>
+
+        <a asp-controller="Home" asp-action="Index" class="volver">
+            ← Volver al inicio
+        </a>
+
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const buscador = document.getElementById("buscarPais");
+        const tabla = document.getElementById("tablaPaises");
+        const sinResultados = document.getElementById("sinResultados");
+
+        if (!buscador || !tabla) return;
+
+        buscador.addEventListener("input", function () {
+            const texto = buscador.value.toLowerCase().trim();
+            const filas = tabla.querySelectorAll("tbody tr");
+            let encontrados = 0;
+
+            filas.forEach(function (fila) {
+                const coincide = fila.textContent.toLowerCase().includes(texto);
+                fila.style.display = coincide ? "" : "none";
+
+                if (coincide) encontrados++;
+            });
+
+            if (sinResultados) {
+                sinResultados.style.display = encontrados === 0 ? "block" : "none";
+            }
+        });
+    });
+</script>

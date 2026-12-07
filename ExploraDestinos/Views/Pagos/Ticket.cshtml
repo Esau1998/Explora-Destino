@@ -1,0 +1,451 @@
+﻿@model ExploraDestinos.Models.PagoVisita
+
+@{
+    ViewData["Title"] = "Ticket de pago";
+
+    var solicitud = Model.SolicitudVisita;
+    var visitante = solicitud?.NombreVisitante ?? "Visitante";
+    var correo = solicitud?.Correo ?? "No disponible";
+    var destino = solicitud?.Destino?.Nombre ?? "Destino";
+}
+
+<style>
+    .ticket-page {
+        background: #f3f5ef;
+        min-height: 85vh;
+        padding: 40px 15px;
+        font-family: 'DM Sans', Arial, sans-serif;
+    }
+
+    .ticket {
+        max-width: 520px;
+        margin: auto;
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 12px 40px rgba(7,59,48,.12);
+    }
+
+    .ticket-header {
+        background: #073b30;
+        color: white;
+        text-align: center;
+        padding: 30px 20px;
+    }
+
+    .ticket-logo {
+        font-size: 35px;
+        margin-bottom: 5px;
+    }
+
+    .ticket-header h1 {
+        font-family: Georgia, serif;
+        font-size: 28px;
+        margin: 0;
+        color: white;
+    }
+
+    .ticket-header p {
+        color: #dcefe4;
+        font-size: 12px;
+        letter-spacing: 3px;
+        margin: 9px 0 0;
+    }
+
+    .ticket-body {
+        padding: 28px;
+    }
+
+    .ticket-titulo {
+        text-align: center;
+        color: #073b30;
+        margin-bottom: 22px;
+    }
+
+        .ticket-titulo h2 {
+            font-size: 22px;
+            margin: 0 0 5px;
+        }
+
+    .ticket-numero {
+        color: #718078;
+        font-size: 12px;
+    }
+
+    .ticket-seccion {
+        margin: 22px 0;
+    }
+
+        .ticket-seccion h3 {
+            color: #24664f;
+            font-size: 12px;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #e5ebe5;
+            padding-bottom: 9px;
+            margin-bottom: 12px;
+        }
+
+    .ticket-fila {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 7px 0;
+        font-size: 13px;
+    }
+
+        .ticket-fila span {
+            color: #718078;
+        }
+
+        .ticket-fila strong {
+            color: #24483b;
+            text-align: right;
+        }
+
+    .ticket-total {
+        background: #edf5ef;
+        border-radius: 14px;
+        text-align: center;
+        padding: 20px;
+        margin-top: 22px;
+    }
+
+        .ticket-total span {
+            color: #426253;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .ticket-total strong {
+            display: block;
+            color: #073b30;
+            font-size: 32px;
+            margin-top: 5px;
+        }
+
+    .ticket-estado {
+        display: inline-block;
+        background: #fff2d6;
+        color: #8a641c;
+        padding: 7px 15px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+        .ticket-estado.aprobado {
+            background: #dff4e5;
+            color: #21683b;
+        }
+
+        .ticket-estado.rechazado {
+            background: #fce5e2;
+            color: #a52c25;
+        }
+
+    .ticket-footer {
+        background: #f7f9f5;
+        text-align: center;
+        padding: 20px;
+        color: #718078;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .ticket-acciones {
+        max-width: 520px;
+        margin: 22px auto 0;
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .ticket-btn {
+        border: none;
+        border-radius: 10px;
+        padding: 13px 20px;
+        background: #073b30;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+        font-size: 13px;
+    }
+
+        .ticket-btn:hover {
+            background: #24664f;
+            color: white;
+        }
+
+        .ticket-btn.volver {
+            background: #e5ebe5;
+            color: #24483b;
+        }
+
+    @@media(max-width: 480px) {
+        .ticket-body {
+            padding: 20px;
+        }
+
+        .ticket-fila {
+            font-size: 12px;
+        }
+
+        .ticket-header h1 {
+            font-size: 23px;
+        }
+    }
+
+    @@page {
+        size: A4 portrait;
+        margin: 8mm;
+    }
+
+    @@media print {
+        html, body {
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: white !important;
+        }
+
+            body * {
+                visibility: hidden !important;
+            }
+
+        .ticket-page,
+        .ticket-page * {
+            visibility: visible !important;
+        }
+
+        .ticket-page {
+            position: absolute !important;
+            left: 0 !important;
+            top: 0 !important;
+            width: 100% !important;
+            min-height: 0 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            background: white !important;
+        }
+
+        .ticket {
+            width: 170mm !important;
+            max-width: 100% !important;
+            margin: 0 auto !important;
+            border: 1px solid #ddd !important;
+            border-radius: 8px !important;
+            box-shadow: none !important;
+            overflow: hidden !important;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+        }
+
+        .ticket-header {
+            padding: 16px 20px !important;
+        }
+
+        .ticket-logo {
+            font-size: 25px !important;
+            margin-bottom: 3px !important;
+        }
+
+        .ticket-header h1 {
+            font-size: 23px !important;
+        }
+
+        .ticket-header p {
+            font-size: 10px !important;
+            margin-top: 5px !important;
+        }
+
+        .ticket-body {
+            padding: 15px 22px !important;
+        }
+
+        .ticket-titulo {
+            margin-bottom: 12px !important;
+        }
+
+            .ticket-titulo h2 {
+                font-size: 18px !important;
+            }
+
+        .ticket-numero {
+            font-size: 10px !important;
+        }
+
+        .ticket-seccion {
+            margin: 12px 0 !important;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+        }
+
+            .ticket-seccion h3 {
+                font-size: 10px !important;
+                padding-bottom: 5px !important;
+                margin-bottom: 6px !important;
+            }
+
+        .ticket-fila {
+            padding: 4px 0 !important;
+            font-size: 11px !important;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+        }
+
+        .ticket-estado {
+            padding: 4px 10px !important;
+            font-size: 10px !important;
+        }
+
+        .ticket-total {
+            margin-top: 12px !important;
+            padding: 12px !important;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+        }
+
+            .ticket-total span {
+                font-size: 10px !important;
+            }
+
+            .ticket-total strong {
+                font-size: 25px !important;
+                margin-top: 3px !important;
+            }
+
+        .ticket-footer {
+            padding: 11px 15px !important;
+            font-size: 10px !important;
+            line-height: 1.5 !important;
+        }
+
+        .ticket-acciones,
+        header,
+        footer,
+        nav,
+        .sidebar {
+            display: none !important;
+        }
+    }
+</style>
+
+<div class="ticket-page">
+
+    <div class="ticket">
+
+        <div class="ticket-header">
+            <div class="ticket-logo">✦</div>
+            <h1>EXPLORA DESTINOS</h1>
+            <p>RECIBO DE PAGO</p>
+        </div>
+
+        <div class="ticket-body">
+
+            <div class="ticket-titulo">
+                <h2>Comprobante de visita</h2>
+                <div class="ticket-numero">
+                    Número de ticket: PAGO-@Model.Id.ToString("D6")
+                </div>
+            </div>
+
+            <div class="ticket-seccion">
+                <h3>INFORMACIÓN DEL VISITANTE</h3>
+
+                <div class="ticket-fila">
+                    <span>Nombre</span>
+                    <strong>@visitante</strong>
+                </div>
+
+                <div class="ticket-fila">
+                    <span>Correo electrónico</span>
+                    <strong>@correo</strong>
+                </div>
+            </div>
+
+            <div class="ticket-seccion">
+                <h3>DETALLES DE LA VISITA</h3>
+
+                <div class="ticket-fila">
+                    <span>Destino</span>
+                    <strong>@destino</strong>
+                </div>
+
+                <div class="ticket-fila">
+                    <span>Fecha de visita</span>
+                    <strong>
+                        @(solicitud?.FechaVisita?.ToString("dd/MM/yyyy HH:mm") ?? "No disponible")
+                    </strong>
+                </div>
+
+                <div class="ticket-fila">
+                    <span>Cantidad de personas</span>
+                    <strong>@solicitud?.CantidadPersonas</strong>
+                </div>
+            </div>
+
+            <div class="ticket-seccion">
+                <h3>DETALLES DEL PAGO</h3>
+
+                <div class="ticket-fila">
+                    <span>Método de pago</span>
+                    <strong>@Model.MetodoPago</strong>
+                </div>
+
+                <div class="ticket-fila">
+                    <span>Fecha de registro</span>
+                    <strong>@Model.FechaRegistro.ToString("dd/MM/yyyy HH:mm")</strong>
+                </div>
+
+                <div class="ticket-fila">
+                    <span>Estado</span>
+                    <strong>
+                        <span class="ticket-estado @(Model.Estado == "Aprobado" ? "aprobado" : Model.Estado == "Rechazado" ? "rechazado" : "")">
+                            @Model.Estado
+                        </span>
+                    </strong>
+                </div>
+
+                @if (Model.FechaRevision.HasValue)
+                {
+                    <div class="ticket-fila">
+                        <span>Fecha de revisión</span>
+                        <strong>@Model.FechaRevision.Value.ToString("dd/MM/yyyy HH:mm")</strong>
+                    </div>
+                }
+            </div>
+
+            <div class="ticket-total">
+                <span>TOTAL REGISTRADO</span>
+                <strong>$@Model.Monto.ToString("N2")</strong>
+            </div>
+
+        </div>
+
+        <div class="ticket-footer">
+            <strong>Gracias por elegir ExploraDestinos</strong>
+            <br />
+            Comprobante de demostración. No es un documento fiscal.
+            <br />
+            Este ticket no representa un cobro bancario real.
+        </div>
+
+    </div>
+
+    <div class="ticket-acciones">
+        <button type="button"
+                class="ticket-btn"
+                onclick="window.print()">
+            Imprimir / Guardar PDF
+        </button>
+
+        <a asp-controller="Pagos"
+           asp-action="MisPagos"
+           class="ticket-btn volver">
+            Volver a mis pagos
+        </a>
+    </div>
+
+</div>

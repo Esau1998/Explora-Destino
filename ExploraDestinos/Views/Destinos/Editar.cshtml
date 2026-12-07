@@ -1,0 +1,490 @@
+﻿@model ExploraDestinos.Models.Destino
+
+@{
+    ViewData["Title"] = "Editar destino";
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    .editar-destino {
+        --verde: #176b52;
+        --verde-oscuro: #104b3b;
+        --verde-claro: #e9f4ee;
+        --texto: #263b32;
+        font-family: 'DM Sans', sans-serif;
+        color: var(--texto);
+        min-height: 100vh;
+        padding: 35px 20px 55px;
+        background: linear-gradient(135deg, rgba(244,249,245,.96), rgba(232,242,235,.92)), url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+
+        .editar-destino .contenido {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .editar-destino .encabezado {
+            margin-bottom: 28px;
+        }
+
+        .editar-destino .subtitulo {
+            color: var(--verde);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .editar-destino h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 4vw, 43px);
+            font-weight: 800;
+            margin: 8px 0;
+            color: var(--verde-oscuro);
+        }
+
+        .editar-destino .descripcion {
+            color: #64756b;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .editar-destino .formulario-card {
+            background: rgba(255,255,255,.95);
+            border: 1px solid rgba(255,255,255,.8);
+            border-radius: 22px;
+            padding: 35px;
+            box-shadow: 0 12px 35px rgba(32,66,48,.10);
+            backdrop-filter: blur(12px);
+            animation: aparecerEditar .55s ease both;
+        }
+
+        .editar-destino .formulario-titulo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #edf1ed;
+        }
+
+        .editar-destino .icono-formulario {
+            width: 54px;
+            height: 54px;
+            display: grid;
+            place-items: center;
+            background: var(--verde-claro);
+            border-radius: 16px;
+            font-size: 27px;
+        }
+
+        .editar-destino .formulario-titulo h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            font-weight: 700;
+            color: var(--verde-oscuro);
+            margin: 0;
+        }
+
+        .editar-destino .formulario-titulo p {
+            font-size: 12px;
+            color: #718076;
+            margin: 5px 0 0;
+        }
+
+        .editar-destino .form-label {
+            color: #385347;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .editar-destino .form-control,
+        .editar-destino .form-select {
+            border: 1px solid #dce7df;
+            border-radius: 11px;
+            min-height: 48px;
+            padding: 12px 14px;
+            color: #30483b;
+            background-color: #fbfdfb;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+        }
+
+        .editar-destino textarea.form-control {
+            min-height: 145px;
+            resize: vertical;
+        }
+
+        .editar-destino .form-control:focus,
+        .editar-destino .form-select:focus {
+            border-color: #58a887;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(41,133,94,.10);
+            outline: none;
+        }
+
+        .editar-destino .form-control::placeholder {
+            color: #a0afa5;
+        }
+
+        .editar-destino .text-danger {
+            display: block;
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        .editar-destino .validation-summary-errors {
+            background: #fff1f1;
+            border: 1px solid #f3d1d1;
+            border-radius: 12px;
+            padding: 13px 17px;
+            margin-bottom: 20px;
+            color: #b33d3d;
+            font-size: 13px;
+        }
+
+            .editar-destino .validation-summary-errors ul {
+                margin: 0;
+                padding-left: 20px;
+            }
+
+        .editar-destino .estado-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 17px;
+            border: 1px solid #dce9df;
+            background: #f6faf6;
+            border-radius: 13px;
+        }
+
+            .editar-destino .estado-card .form-check-input {
+                width: 21px;
+                height: 21px;
+                margin: 0;
+                cursor: pointer;
+                border-color: #9bb8a4;
+            }
+
+                .editar-destino .estado-card .form-check-input:checked {
+                    background-color: var(--verde);
+                    border-color: var(--verde);
+                }
+
+                .editar-destino .estado-card .form-check-input:focus {
+                    box-shadow: 0 0 0 4px rgba(41,133,94,.12);
+                }
+
+            .editar-destino .estado-card .form-check-label {
+                color: var(--verde-oscuro);
+                font-size: 13px;
+                font-weight: 700;
+                cursor: pointer;
+            }
+
+        .editar-destino .estado-ayuda {
+            display: block;
+            color: #78877d;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .editar-destino .separador {
+            border: 0;
+            border-top: 1px solid #edf1ed;
+            margin: 30px 0 25px;
+        }
+
+        .editar-destino .acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .editar-destino .btn-guardar {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 0;
+            background: linear-gradient(135deg, #237c5e, #12553f);
+            color: white;
+            padding: 13px 23px;
+            border-radius: 11px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 7px 18px rgba(23,107,82,.20);
+            transition: all .25s ease;
+        }
+
+            .editar-destino .btn-guardar:hover {
+                color: white;
+                transform: translateY(-3px);
+                box-shadow: 0 11px 24px rgba(23,107,82,.30);
+            }
+
+        .editar-destino .btn-cancelar {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 23px;
+            border: 1px solid #dce5de;
+            background: #f8faf8;
+            color: #5d7064;
+            border-radius: 11px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all .25s ease;
+        }
+
+            .editar-destino .btn-cancelar:hover {
+                background: #eaf1eb;
+                color: var(--verde-oscuro);
+                transform: translateY(-2px);
+            }
+
+        .editar-destino .btn-inicio {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--verde);
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: color .2s ease;
+        }
+
+            .editar-destino .btn-inicio:hover {
+                color: var(--verde-oscuro);
+                text-decoration: underline;
+            }
+
+    @@keyframes aparecerEditar {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@media (max-width: 650px) {
+        .editar-destino {
+            padding: 25px 12px 40px;
+            background-attachment: scroll;
+        }
+
+            .editar-destino .formulario-card {
+                padding: 20px;
+                border-radius: 16px;
+            }
+
+            .editar-destino .acciones {
+                flex-direction: column;
+            }
+
+            .editar-destino .btn-guardar,
+            .editar-destino .btn-cancelar {
+                width: 100%;
+            }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .editar-destino *,
+        .editar-destino *::before,
+        .editar-destino *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
+</style>
+
+<div class="editar-destino">
+    <div class="contenido">
+
+        <div class="encabezado">
+            <span class="subtitulo">PANEL DE ADMINISTRACIÓN</span>
+
+            <h1>Editar destino</h1>
+
+            <p class="descripcion">
+                Actualiza la información y los detalles del destino turístico.
+            </p>
+        </div>
+
+        <div class="formulario-card">
+
+            <div class="formulario-titulo">
+                <div class="icono-formulario">✏️</div>
+
+                <div>
+                    <h2>Información del destino</h2>
+                    <p>Modifica los datos que deseas actualizar.</p>
+                </div>
+            </div>
+
+            <form asp-action="Editar"
+                  asp-route-id="@Model.Id"
+                  method="post">
+
+                <input type="hidden" asp-for="Id" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <label asp-for="Nombre" class="form-label">
+                            Nombre del destino
+                        </label>
+
+                        <input asp-for="Nombre" class="form-control" />
+
+                        <span asp-validation-for="Nombre"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Ciudad" class="form-label">
+                            Ciudad
+                        </label>
+
+                        <input asp-for="Ciudad" class="form-control" />
+
+                        <span asp-validation-for="Ciudad"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="PaisId" class="form-label">
+                            País
+                        </label>
+
+                        <select asp-for="PaisId"
+                                asp-items="ViewBag.Paises"
+                                class="form-select">
+                            <option value="">Selecciona un país</option>
+                        </select>
+
+                        <span asp-validation-for="PaisId"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="CategoriaId" class="form-label">
+                            Categoría
+                        </label>
+
+                        <select asp-for="CategoriaId"
+                                asp-items="ViewBag.Categorias"
+                                class="form-select">
+                            <option value="">Selecciona una categoría</option>
+                        </select>
+
+                        <span asp-validation-for="CategoriaId"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="Descripcion" class="form-label">
+                            Descripción
+                        </label>
+
+                        <textarea asp-for="Descripcion"
+                                  class="form-control"
+                                  rows="5"></textarea>
+
+                        <span asp-validation-for="Descripcion"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="ImagenUrl" class="form-label">
+                            URL de la fotografía
+                        </label>
+
+                        <input asp-for="ImagenUrl"
+                               class="form-control"
+                               placeholder="https://ejemplo.com/imagen.jpg" />
+
+                        <span asp-validation-for="ImagenUrl"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="PrecioReferencial" class="form-label">
+                            Precio referencial ($)
+                        </label>
+
+                        <input asp-for="PrecioReferencial"
+                               type="number"
+                               step="0.01"
+                               min="0"
+                               class="form-control" />
+
+                        <span asp-validation-for="PrecioReferencial"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="estado-card">
+                            <input asp-for="Activo"
+                                   class="form-check-input"
+                                   type="checkbox" />
+
+                            <div>
+                                <label asp-for="Activo"
+                                       class="form-check-label">
+                                    Destino activo y visible en la página principal
+                                </label>
+
+                                <span class="estado-ayuda">
+                                    Desmarca esta opción si deseas ocultar el destino.
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <hr class="separador" />
+
+                <div class="acciones">
+                    <button type="submit" class="btn-guardar">
+                        ✓ Guardar cambios
+                    </button>
+
+                    <a asp-action="Index" class="btn-cancelar">
+                        Cancelar
+                    </a>
+                </div>
+
+            </form>
+        </div>
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="btn-inicio">
+            ← Volver al inicio
+        </a>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

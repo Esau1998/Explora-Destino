@@ -1,0 +1,18 @@
+
+# Archivos generados por Visual Studio y .NET
+.vs/
+bin/
+obj/
+
+# Archivos temporales
+*.user
+*.suo
+*.cache
+
+# Configuración que contiene contraseñas
+appsettings.json
+appsettings.Development.json
+
+# Archivos del sistema
+Thumbs.db
+.DS_Store

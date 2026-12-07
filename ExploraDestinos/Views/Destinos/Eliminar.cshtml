@@ -1,0 +1,342 @@
+﻿@model ExploraDestinos.Models.Destino
+
+@{
+    ViewData["Title"] = "Eliminar destino";
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    .eliminar-page {
+        min-height: 85vh;
+        padding: 45px 20px;
+        font-family: 'DM Sans', sans-serif;
+        color: #263b32;
+        background: linear-gradient(135deg, rgba(239, 247, 241, .94), rgba(230, 242, 234, .88)), url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85');
+        background-size: cover;
+        background-position: center;
+        border-radius: 20px;
+    }
+
+    .eliminar-contenedor {
+        max-width: 850px;
+        margin: 0 auto;
+        animation: aparecer .6s ease;
+    }
+
+    .eliminar-encabezado {
+        margin-bottom: 28px;
+    }
+
+    .eliminar-subtitulo {
+        color: #176b52;
+        font-size: .75rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+    }
+
+    .eliminar-titulo {
+        margin-top: 10px;
+        color: #174b3b;
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        font-weight: 800;
+    }
+
+    .eliminar-descripcion {
+        color: #64766d;
+        font-size: 1rem;
+    }
+
+    .eliminar-card {
+        overflow: hidden;
+        background: rgba(255, 255, 255, .94);
+        border: 1px solid rgba(255, 255, 255, .8);
+        border-radius: 22px;
+        box-shadow: 0 18px 45px rgba(27, 67, 49, .13);
+        backdrop-filter: blur(12px);
+    }
+
+    .eliminar-card-body {
+        padding: clamp(22px, 5vw, 42px);
+    }
+
+    .eliminar-alerta {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 18px;
+        margin-bottom: 28px;
+        color: #76551b;
+        background: #fff7e6;
+        border: 1px solid #f3dfb5;
+        border-radius: 14px;
+    }
+
+    .eliminar-alerta-icono {
+        font-size: 1.5rem;
+    }
+
+    .eliminar-alerta strong {
+        display: block;
+        margin-bottom: 4px;
+    }
+
+    .eliminar-alerta p {
+        margin: 0;
+        font-size: .92rem;
+    }
+
+    .eliminar-destino-nombre {
+        margin-bottom: 22px;
+        color: #174b3b;
+        font-family: 'Playfair Display', serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+    }
+
+    .eliminar-detalles {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .eliminar-detalle {
+        padding: 16px;
+        background: #f3f8f4;
+        border: 1px solid #e5eee7;
+        border-radius: 13px;
+    }
+
+        .eliminar-detalle.etiqueta-completa {
+            grid-column: 1 / -1;
+        }
+
+    .eliminar-etiqueta {
+        display: block;
+        margin-bottom: 6px;
+        color: #718278;
+        font-size: .75rem;
+        font-weight: 800;
+        letter-spacing: .7px;
+        text-transform: uppercase;
+    }
+
+    .eliminar-valor {
+        color: #294c3c;
+        font-size: .96rem;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .eliminar-separador {
+        margin: 28px 0;
+        border-color: #e5eee7;
+    }
+
+    .eliminar-acciones {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .btn-eliminar,
+    .btn-cancelar,
+    .btn-inicio {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 46px;
+        padding: 11px 21px;
+        border-radius: 12px;
+        font-family: 'DM Sans', sans-serif;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all .25s ease;
+    }
+
+    .btn-eliminar {
+        color: white;
+        background: #c74747;
+        border: 1px solid #c74747;
+    }
+
+        .btn-eliminar:hover {
+            color: white;
+            background: #a93232;
+            border-color: #a93232;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(167, 47, 47, .2);
+        }
+
+    .btn-cancelar {
+        color: #176b52;
+        background: white;
+        border: 1px solid #b9d5c5;
+    }
+
+        .btn-cancelar:hover {
+            color: white;
+            background: #176b52;
+            transform: translateY(-3px);
+        }
+
+    .btn-inicio {
+        margin-top: 20px;
+        color: #176b52;
+        background: rgba(255, 255, 255, .8);
+        border: 1px solid #d4e5d9;
+    }
+
+        .btn-inicio:hover {
+            color: white;
+            background: #176b52;
+            transform: translateY(-2px);
+        }
+
+    @@keyframes aparecer {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@media (max-width: 600px) {
+        .eliminar-page {
+            padding: 28px 12px;
+        }
+
+        .eliminar-detalles {
+            grid-template-columns: 1fr;
+        }
+
+        .eliminar-detalle.etiqueta-completa {
+            grid-column: auto;
+        }
+
+        .eliminar-acciones {
+            flex-direction: column;
+        }
+
+            .eliminar-acciones a,
+            .eliminar-acciones button {
+                width: 100%;
+            }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .eliminar-contenedor {
+            animation: none;
+        }
+
+        .btn-eliminar,
+        .btn-cancelar,
+        .btn-inicio {
+            transition: none;
+        }
+    }
+</style>
+
+<div class="eliminar-page">
+    <div class="eliminar-contenedor">
+
+        <div class="eliminar-encabezado">
+            <span class="eliminar-subtitulo">PANEL DE ADMINISTRACIÓN</span>
+            <h1 class="eliminar-titulo">Eliminar destino</h1>
+            <p class="eliminar-descripcion">
+                Revisa cuidadosamente la información antes de continuar.
+            </p>
+        </div>
+
+        <div class="eliminar-card">
+            <div class="eliminar-card-body">
+
+                <div class="eliminar-alerta">
+                    <span class="eliminar-alerta-icono">⚠️</span>
+                    <div>
+                        <strong>¿Estás seguro de eliminar este destino?</strong>
+                        <p>
+                            Esta acción eliminará el registro seleccionado.
+                            Comprueba que sea el destino correcto antes de confirmar.
+                        </p>
+                    </div>
+                </div>
+
+                <h2 class="eliminar-destino-nombre">
+                    @Model.Nombre
+                </h2>
+
+                <div class="eliminar-detalles">
+
+                    <div class="eliminar-detalle">
+                        <span class="eliminar-etiqueta">Ciudad</span>
+                        <div class="eliminar-valor">
+                            @(string.IsNullOrWhiteSpace(Model.Ciudad) ? "No especificada" : Model.Ciudad)
+                        </div>
+                    </div>
+
+                    <div class="eliminar-detalle">
+                        <span class="eliminar-etiqueta">País</span>
+                        <div class="eliminar-valor">
+                            @(Model.Pais?.Nombre ?? "No especificado")
+                        </div>
+                    </div>
+
+                    <div class="eliminar-detalle">
+                        <span class="eliminar-etiqueta">Categoría</span>
+                        <div class="eliminar-valor">
+                            @(Model.Categoria?.Nombre ?? "No especificada")
+                        </div>
+                    </div>
+
+                    <div class="eliminar-detalle">
+                        <span class="eliminar-etiqueta">Precio referencial</span>
+                        <div class="eliminar-valor">
+                            @Model.PrecioReferencial
+                        </div>
+                    </div>
+
+                    <div class="eliminar-detalle etiqueta-completa">
+                        <span class="eliminar-etiqueta">Descripción</span>
+                        <div class="eliminar-valor">
+                            @(string.IsNullOrWhiteSpace(Model.Descripcion) ? "Sin descripción disponible." : Model.Descripcion)
+                        </div>
+                    </div>
+
+                </div>
+
+                <hr class="eliminar-separador" />
+
+                <form asp-action="Eliminar" method="post">
+                    <input type="hidden" name="id" value="@Model.Id" />
+
+                    <div class="eliminar-acciones">
+                        <button type="submit"
+                                class="btn-eliminar"
+                                onclick="return confirm('¿Realmente deseas eliminar este destino? Esta acción no se puede deshacer.');">
+                            🗑️ Confirmar eliminación
+                        </button>
+
+                        <a asp-action="Index" class="btn-cancelar">
+                            ✖ Cancelar
+                        </a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+        <a asp-controller="Home" asp-action="Index" class="btn-inicio">
+            ← Volver al inicio
+        </a>
+
+    </div>
+</div>

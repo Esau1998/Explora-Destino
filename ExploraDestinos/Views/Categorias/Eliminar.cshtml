@@ -1,0 +1,296 @@
+﻿@model ExploraDestinos.Models.Categoria
+
+@{
+    ViewData["Title"] = "Desactivar categoría";
+    Layout = "_Layout";
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+    .eliminar-categoria-page {
+        min-height: 100vh;
+        padding: 40px 20px 60px;
+        font-family: 'DM Sans', sans-serif;
+        color: #29483a;
+        background: linear-gradient(135deg, rgba(235,246,239,.94), rgba(255,255,255,.88)), url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85') center/cover fixed;
+    }
+
+    .eliminar-categoria-container {
+        max-width: 720px;
+        margin: 0 auto;
+        animation: aparecerEliminar .6s ease;
+    }
+
+    .eliminar-volver {
+        display: inline-block;
+        color: #176b52;
+        font-weight: 700;
+        text-decoration: none;
+        margin-bottom: 22px;
+        transition: .25s;
+    }
+
+        .eliminar-volver:hover {
+            color: #104b3b;
+            transform: translateX(-4px);
+        }
+
+    .eliminar-categoria-card {
+        background: rgba(255,255,255,.95);
+        border-radius: 24px;
+        padding: 38px;
+        box-shadow: 0 18px 55px rgba(25,75,55,.13);
+        border: 1px solid rgba(255,255,255,.8);
+        backdrop-filter: blur(12px);
+    }
+
+    .eliminar-header {
+        text-align: center;
+        margin-bottom: 28px;
+    }
+
+    .eliminar-icono {
+        width: 75px;
+        height: 75px;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 17px;
+        border-radius: 22px;
+        background: #fff1e9;
+        font-size: 34px;
+    }
+
+    .eliminar-header h1 {
+        font-family: 'Playfair Display', serif;
+        color: #104b3b;
+        font-size: clamp(27px, 4vw, 35px);
+        margin-bottom: 10px;
+    }
+
+    .eliminar-header p {
+        color: #71877c;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    .eliminar-aviso {
+        padding: 16px 18px;
+        border-radius: 13px;
+        background: #fff7ed;
+        border: 1px solid #f4dfc4;
+        color: #865d32;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    .eliminar-datos {
+        background: #f6faf7;
+        border: 1px solid #e1ece4;
+        border-radius: 16px;
+        padding: 22px;
+        margin-bottom: 25px;
+    }
+
+        .eliminar-datos h3 {
+            color: #176b52;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+    .eliminar-dato {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 12px 0;
+        border-bottom: 1px solid #e5eee7;
+    }
+
+        .eliminar-dato:last-child {
+            border-bottom: none;
+        }
+
+        .eliminar-dato strong {
+            color: #527160;
+        }
+
+        .eliminar-dato span {
+            text-align: right;
+            color: #29483a;
+            overflow-wrap: anywhere;
+        }
+
+    .eliminar-estado {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .estado-activo {
+        background: #e2f4e8;
+        color: #176b52;
+    }
+
+    .estado-inactivo {
+        background: #eeeeee;
+        color: #68746d;
+    }
+
+    .eliminar-acciones {
+        display: flex;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .eliminar-btn {
+        border: none;
+        border-radius: 12px;
+        padding: 12px 22px;
+        font-family: 'DM Sans', sans-serif;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition: .25s;
+    }
+
+        .eliminar-btn:hover {
+            transform: translateY(-3px);
+        }
+
+    .eliminar-btn-cancelar {
+        background: #edf2ee;
+        color: #496557;
+    }
+
+    .eliminar-btn-confirmar {
+        background: #b94b3d;
+        color: white;
+        box-shadow: 0 7px 17px rgba(185,75,61,.18);
+    }
+
+        .eliminar-btn-confirmar:hover {
+            background: #963a30;
+            color: white;
+        }
+
+    @@keyframes aparecerEliminar {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@media(max-width: 600px) {
+        .eliminar-categoria-card {
+            padding: 25px 18px;
+        }
+
+        .eliminar-dato {
+            flex-direction: column;
+            gap: 5px;
+        }
+
+            .eliminar-dato span {
+                text-align: left;
+            }
+
+        .eliminar-acciones {
+            flex-direction: column;
+        }
+
+        .eliminar-btn {
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="eliminar-categoria-page">
+    <div class="eliminar-categoria-container">
+
+        <a asp-controller="Home" asp-action="Index" class="eliminar-volver">
+            ← Volver al inicio
+        </a>
+
+        <div class="eliminar-categoria-card">
+
+            <div class="eliminar-header">
+                <div class="eliminar-icono">⚠️</div>
+                <h1>Desactivar categoría</h1>
+                <p>Estás a punto de cambiar el estado de esta categoría.</p>
+            </div>
+
+            <div class="eliminar-aviso">
+                <strong>Importante:</strong>
+                Esta acción debería desactivar la categoría sin eliminarla
+                permanentemente de la base de datos.
+            </div>
+
+            <div class="eliminar-datos">
+                <h3>Información de la categoría</h3>
+
+                <div class="eliminar-dato">
+                    <strong>Nombre:</strong>
+                    <span>@Model.Nombre</span>
+                </div>
+
+                <div class="eliminar-dato">
+                    <strong>Descripción:</strong>
+                    <span>@(string.IsNullOrWhiteSpace(Model.Descripcion) ? "Sin descripción" : Model.Descripcion)</span>
+                </div>
+
+                <div class="eliminar-dato">
+                    <strong>Icono:</strong>
+                    <span>@(string.IsNullOrWhiteSpace(Model.Icono) ? "No definido" : Model.Icono)</span>
+                </div>
+
+                <div class="eliminar-dato">
+                    <strong>Estado actual:</strong>
+                    <span>
+                        @if (Model.Activo)
+                        {
+                            <span class="eliminar-estado estado-activo">Activa</span>
+                        }
+                        else
+                        {
+                            <span class="eliminar-estado estado-inactivo">Inactiva</span>
+                        }
+                    </span>
+                </div>
+            </div>
+
+            <form asp-controller="Categorias"
+                  asp-action="Eliminar"
+                  method="post"
+                  onsubmit="return confirm('¿Estás seguro de que deseas continuar?');">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="Id" />
+
+                <div class="eliminar-acciones">
+                    <a asp-controller="Categorias"
+                       asp-action="Index"
+                       class="eliminar-btn eliminar-btn-cancelar">
+                        Cancelar
+                    </a>
+
+                    <button type="submit" class="eliminar-btn eliminar-btn-confirmar">
+                        Confirmar desactivación
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>

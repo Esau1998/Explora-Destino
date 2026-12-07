@@ -1,0 +1,536 @@
+﻿@model IEnumerable<ExploraDestinos.Models.PagoVisita>
+
+@{
+    ViewData["Title"] = "Gestionar pagos";
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    .pagos-admin {
+        min-height: 100%;
+        padding: 30px;
+        color: #173c32;
+        font-family: 'DM Sans', sans-serif;
+        background: #f7f9f6;
+    }
+
+    .pagos-encabezado {
+        margin-bottom: 28px;
+    }
+
+        .pagos-encabezado h1 {
+            margin: 0 0 9px;
+            color: #073b30;
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .pagos-encabezado p {
+            margin: 0;
+            color: #75847b;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            line-height: 1.7;
+        }
+
+    /* MENSAJES */
+
+    .mensaje-pago {
+        margin-bottom: 20px;
+        padding: 14px 18px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    /* TARJETA PRINCIPAL */
+
+    .tabla-contenedor {
+        width: 100%;
+        min-height: 430px;
+        padding: 25px;
+        overflow: hidden;
+        border: 1px solid #edf1ed;
+        border-radius: 19px;
+        background: #fff;
+        box-shadow: 0 8px 28px rgba(20, 60, 43, .07);
+    }
+
+    /* ESTADO VACÍO */
+
+    .sin-datos {
+        min-height: 380px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 35px 20px;
+        text-align: center;
+    }
+
+    .sin-datos-ilustracion {
+        width: 170px;
+        height: 170px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #edf6ef 0%, #ffffff 72%);
+    }
+
+        .sin-datos-ilustracion svg {
+            width: 145px;
+            height: 145px;
+        }
+
+    .sin-datos h3 {
+        margin: 5px 0 12px;
+        color: #073b30;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 27px;
+        font-weight: 700;
+    }
+
+    .sin-datos p {
+        margin: 0;
+        color: #77827c;
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    /* TABLA */
+
+    .tabla-scroll {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .tabla-pagos {
+        width: 100%;
+        min-width: 1050px;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+        .tabla-pagos thead th {
+            padding: 16px 14px;
+            background: #edf5ef;
+            color: #174c40;
+            font-size: 12px;
+            font-weight: 800;
+            text-align: left;
+            white-space: nowrap;
+            border-bottom: 1px solid #dfeae1;
+        }
+
+            .tabla-pagos thead th:first-child {
+                border-radius: 10px 0 0 10px;
+            }
+
+            .tabla-pagos thead th:last-child {
+                border-radius: 0 10px 10px 0;
+            }
+
+        .tabla-pagos tbody td {
+            padding: 17px 14px;
+            color: #46584e;
+            font-size: 13px;
+            line-height: 1.6;
+            vertical-align: middle;
+            border-bottom: 1px solid #edf1ed;
+        }
+
+        .tabla-pagos tbody tr:hover {
+            background: #f8fbf8;
+        }
+
+    .nombre-visitante {
+        display: block;
+        color: #173c32;
+        font-weight: 800;
+    }
+
+    .correo-visitante {
+        display: block;
+        margin-top: 3px;
+        color: #89958d;
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+    .monto-pago {
+        color: #176b52;
+        font-size: 14px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    /* ESTADOS */
+
+    .estado {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 7px 12px;
+        border-radius: 30px;
+        font-size: 11px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .pendiente {
+        background: #fff2d7;
+        color: #956000;
+    }
+
+    .aprobado {
+        background: #dff4e5;
+        color: #247342;
+    }
+
+    .rechazado {
+        background: #ffe2e2;
+        color: #a52d2d;
+    }
+
+    /* BOTONES */
+
+    .btn-comprobante {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 13px;
+        border-radius: 9px;
+        background: #e8f2eb;
+        color: #174c40;
+        font-size: 11px;
+        font-weight: 800;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: .2s ease;
+    }
+
+        .btn-comprobante:hover {
+            background: #d6e9dc;
+            color: #073b30;
+            transform: translateY(-2px);
+        }
+
+    .acciones {
+        min-width: 175px;
+    }
+
+    .acciones-formulario {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 7px;
+    }
+
+    .btn-aprobar,
+    .btn-rechazar {
+        padding: 9px 12px;
+        border: 0;
+        border-radius: 8px;
+        color: white;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: .2s ease;
+    }
+
+    .btn-aprobar {
+        background: #287b4c;
+    }
+
+        .btn-aprobar:hover {
+            background: #1c613a;
+            transform: translateY(-2px);
+        }
+
+    .btn-rechazar {
+        background: #bd4848;
+    }
+
+        .btn-rechazar:hover {
+            background: #9e3030;
+            transform: translateY(-2px);
+        }
+
+    .revisado {
+        color: #89958d;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    /* RESPONSIVE */
+
+    @@media (max-width: 768px) {
+        .pagos-admin {
+            padding: 20px 14px;
+        }
+
+        .pagos-encabezado h1 {
+            font-size: 29px;
+        }
+
+        .pagos-encabezado p {
+            font-size: 12px;
+            letter-spacing: .4px;
+        }
+
+        .tabla-contenedor {
+            min-height: 350px;
+            padding: 12px;
+        }
+
+        .sin-datos {
+            min-height: 320px;
+            padding: 25px 12px;
+        }
+
+        .sin-datos-ilustracion {
+            width: 135px;
+            height: 135px;
+        }
+
+            .sin-datos-ilustracion svg {
+                width: 115px;
+                height: 115px;
+            }
+
+        .sin-datos h3 {
+            font-size: 22px;
+        }
+
+        .sin-datos p {
+            font-size: 13px;
+        }
+    }
+
+    @@media (max-width: 400px) {
+        .pagos-admin {
+            padding: 17px 10px;
+        }
+
+        .pagos-encabezado h1 {
+            font-size: 26px;
+        }
+    }
+</style>
+
+<div class="pagos-admin">
+
+    <div class="pagos-encabezado">
+        <h1>Gestionar pagos</h1>
+        <p>Revisa los comprobantes enviados por los visitantes y administra sus pagos.</p>
+    </div>
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success mensaje-pago">
+            @TempData["Mensaje"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger mensaje-pago">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="tabla-contenedor">
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="tabla-scroll">
+
+                <table class="tabla-pagos">
+
+                    <thead>
+                        <tr>
+                            <th>Visitante</th>
+                            <th>Destino</th>
+                            <th>Monto</th>
+                            <th>Método</th>
+                            <th>Comprobante</th>
+                            <th>Estado</th>
+                            <th>Fecha</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var pago in Model)
+                        {
+                            <tr>
+
+                                <td>
+                                    <span class="nombre-visitante">
+                                        @pago.SolicitudVisita?.NombreVisitante
+                                    </span>
+
+                                    <span class="correo-visitante">
+                                        @pago.SolicitudVisita?.Correo
+                                    </span>
+                                </td>
+
+                                <td>
+                                    @(pago.SolicitudVisita?.Destino?.Nombre ?? "Sin destino")
+                                </td>
+
+                                <td>
+                                    <span class="monto-pago">
+                                        $@pago.Monto.ToString("N2")
+                                    </span>
+                                </td>
+
+                                <td>
+                                    @pago.MetodoPago
+                                </td>
+
+                                <td>
+                                    @if (!string.IsNullOrEmpty(pago.ComprobanteUrl))
+                                    {
+                                        <a href="@pago.ComprobanteUrl"
+                                           target="_blank"
+                                           rel="noopener noreferrer"
+                                           class="btn-comprobante">
+                                            Ver comprobante
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <span>Sin comprobante</span>
+                                    }
+                                </td>
+
+                                <td>
+                                    @if (pago.Estado == "Pendiente")
+                                    {
+                                        <span class="estado pendiente">Pendiente</span>
+                                    }
+                                    else if (pago.Estado == "Aprobado")
+                                    {
+                                        <span class="estado aprobado">Aprobado</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="estado rechazado">Rechazado</span>
+                                    }
+                                </td>
+
+                                <td>
+                                    @pago.FechaRegistro.ToString("dd/MM/yyyy HH:mm")
+                                </td>
+
+                                <td class="acciones">
+
+                                    @if (pago.Estado == "Pendiente")
+                                    {
+                                        <div class="acciones-formulario">
+
+                                            <form asp-controller="Pagos"
+                                                  asp-action="Aprobar"
+                                                  method="post">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <input type="hidden" name="id" value="@pago.Id" />
+
+                                                <button type="submit" class="btn-aprobar">
+                                                    Aprobar
+                                                </button>
+
+                                            </form>
+
+                                            <form asp-controller="Pagos"
+                                                  asp-action="Rechazar"
+                                                  method="post">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <input type="hidden" name="id" value="@pago.Id" />
+
+                                                <button type="submit"
+                                                        class="btn-rechazar"
+                                                        onclick="return confirm('¿Deseas rechazar este pago?');">
+                                                    Rechazar
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="revisado">Revisado</span>
+                                    }
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+        else
+        {
+            <div class="sin-datos">
+
+                <div class="sin-datos-ilustracion">
+
+                    <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+                        <circle cx="90" cy="88" r="77" fill="#EDF6EF" />
+
+                        <path d="M35 139C22 124 19 104 25 94C37 96 48 107 50 121C51 105 58 92 69 86C78 99 77 115 68 128C86 119 105 121 116 133C102 146 82 151 64 146C52 145 43 143 35 139Z" fill="#D6E9DB" />
+
+                        <path d="M145 139C158 124 161 104 155 94C143 96 132 107 130 121C129 105 122 92 111 86C102 99 103 115 112 128C94 119 75 121 64 133C78 146 98 151 116 146C128 145 137 143 145 139Z" fill="#D6E9DB" />
+
+                        <rect x="48" y="37" width="84" height="111" rx="9" fill="#A9CDB8" />
+
+                        <rect x="56" y="45" width="68" height="94" rx="5" fill="white" />
+
+                        <rect x="73" y="29" width="34" height="18" rx="6" fill="#176B52" />
+
+                        <path d="M73 69H107" stroke="#D4E8DA" stroke-width="6" stroke-linecap="round" />
+
+                        <path d="M73 85H107" stroke="#D4E8DA" stroke-width="6" stroke-linecap="round" />
+
+                        <path d="M73 101H98" stroke="#D4E8DA" stroke-width="6" stroke-linecap="round" />
+
+                        <circle cx="112" cy="119" r="18" fill="#D7EBDD" />
+
+                        <path d="M112 108V130M117 112C116 109 108 109 108 114C108 119 117 117 117 123C117 129 108 129 106 125" stroke="#287B4C" stroke-width="3" stroke-linecap="round" />
+
+                        <ellipse cx="90" cy="151" rx="48" ry="5" fill="#D6E9DB" />
+
+                    </svg>
+
+                </div>
+
+                <h3>No hay pagos registrados</h3>
+
+                <p>Cuando los visitantes envíen sus comprobantes, aparecerán aquí.</p>
+
+            </div>
+        }
+
+    </div>
+
+</div>

@@ -1,0 +1,318 @@
+﻿@model ExploraDestinos.Models.Categoria
+
+@{
+    ViewData["Title"] = "Registrar categoría";
+    Layout = "_Layout";
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    .crear-categoria {
+        min-height: 100vh;
+        padding: 40px 20px 60px;
+        background: linear-gradient(135deg, rgba(240,248,242,.94), rgba(230,241,234,.88)), url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        font-family: 'DM Sans', sans-serif;
+        color: #263b32;
+    }
+
+    .crear-contenedor {
+        max-width: 800px;
+        margin: auto;
+        animation: aparecer .6s ease;
+    }
+
+    .volver-inicio {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 17px;
+        border-radius: 30px;
+        color: #176b52;
+        background: rgba(255,255,255,.85);
+        text-decoration: none;
+        font-weight: 700;
+        box-shadow: 0 5px 18px rgba(20,70,50,.08);
+        transition: all .25s ease;
+        margin-bottom: 25px;
+    }
+
+        .volver-inicio:hover {
+            background: #176b52;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+    .crear-encabezado {
+        margin-bottom: 25px;
+    }
+
+        .crear-encabezado h1 {
+            color: #104b3b;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 2.7rem);
+            font-weight: 800;
+            margin-bottom: 9px;
+        }
+
+        .crear-encabezado p {
+            color: #64766b;
+            margin: 0;
+        }
+
+    .crear-tarjeta {
+        background: rgba(255,255,255,.95);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255,255,255,.8);
+        padding: 35px;
+        border-radius: 22px;
+        box-shadow: 0 12px 35px rgba(25,70,50,.09);
+    }
+
+        .crear-tarjeta h3 {
+            color: #176b52;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+    .campo {
+        margin-bottom: 24px;
+    }
+
+        .campo label {
+            display: block;
+            color: #344d40;
+            font-weight: 700;
+            margin-bottom: 9px;
+            font-size: .92rem;
+        }
+
+        .campo input,
+        .campo textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #dce8df;
+            border-radius: 11px;
+            outline: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            color: #263b32;
+            background: #fbfdfb;
+            transition: all .25s ease;
+        }
+
+            .campo input:focus,
+            .campo textarea:focus {
+                border-color: #4b9b78;
+                box-shadow: 0 0 0 4px rgba(23,107,82,.11);
+                background: white;
+            }
+
+        .campo textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+    .ayuda {
+        color: #87928b;
+        font-size: 13px;
+        margin-top: 8px;
+    }
+
+    .text-danger {
+        color: #bd3c32;
+        font-size: 13px;
+        display: block;
+        margin-top: 5px;
+    }
+
+    .validation-summary-errors {
+        background: #fff0f0;
+        border: 1px solid #f1caca;
+        border-radius: 11px;
+        padding: 13px 17px;
+        margin-bottom: 20px;
+    }
+
+    .validation-summary-valid {
+        display: none;
+    }
+
+    .crear-acciones {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+        padding-top: 23px;
+        border-top: 1px solid #e8eee9;
+    }
+
+    .btn-guardar {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #176b52, #104b3b);
+        color: white;
+        border: none;
+        padding: 13px 24px;
+        border-radius: 11px;
+        font-weight: 700;
+        box-shadow: 0 6px 16px rgba(23,107,82,.2);
+        transition: all .25s ease;
+    }
+
+        .btn-guardar:hover {
+            background: #104b3b;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(23,107,82,.25);
+        }
+
+    .btn-volver {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #edf4ef;
+        color: #176b52;
+        padding: 13px 24px;
+        border-radius: 11px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: all .25s ease;
+    }
+
+        .btn-volver:hover {
+            background: #dcece1;
+            color: #104b3b;
+            transform: translateY(-2px);
+        }
+
+    @@keyframes aparecer {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@media (max-width: 600px) {
+        .crear-categoria {
+            padding: 25px 12px 45px;
+        }
+
+        .crear-tarjeta {
+            padding: 23px 18px;
+        }
+
+        .crear-acciones {
+            flex-direction: column-reverse;
+        }
+
+            .crear-acciones > * {
+                width: 100%;
+                text-align: center;
+            }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .crear-contenedor {
+            animation: none;
+        }
+
+        .volver-inicio,
+        .btn-guardar,
+        .btn-volver {
+            transition: none;
+        }
+    }
+</style>
+
+<div class="crear-categoria">
+    <main class="crear-contenedor">
+
+        <a asp-controller="Home" asp-action="Index" class="volver-inicio">
+            ← Volver al inicio
+        </a>
+
+        <div class="crear-encabezado">
+            <h1>Registrar categoría</h1>
+            <p>Agrega una categoría para organizar y clasificar los destinos turísticos.</p>
+        </div>
+
+        <section class="crear-tarjeta">
+
+            <h3>📂 Información de la categoría</h3>
+
+            <form asp-controller="Categorias"
+                  asp-action="Crear"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="campo">
+                    <label asp-for="Nombre">Nombre de la categoría *</label>
+
+                    <input asp-for="Nombre"
+                           placeholder="Ej. Naturaleza" />
+
+                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                </div>
+
+                <div class="campo">
+                    <label asp-for="Descripcion">Descripción</label>
+
+                    <textarea asp-for="Descripcion"
+                              placeholder="Describe esta categoría y los destinos que pertenecen a ella..."></textarea>
+
+                    <span asp-validation-for="Descripcion" class="text-danger"></span>
+                </div>
+
+                <div class="campo">
+                    <label asp-for="Icono">Icono o emoji</label>
+
+                    <input asp-for="Icono"
+                           placeholder="Ej. 🌿" />
+
+                    <p class="ayuda">
+                        💡 Puedes escribir un emoji que represente la categoría.
+                        Por ejemplo: 🌿 Naturaleza, 🏖️ Playa, 🏛️ Cultura.
+                    </p>
+
+                    <span asp-validation-for="Icono" class="text-danger"></span>
+                </div>
+
+                <div class="crear-acciones">
+
+                    <a asp-action="Index" class="btn-volver">
+                        Cancelar
+                    </a>
+
+                    <button type="submit" class="btn-guardar">
+                        ✓ Guardar categoría
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+    </main>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

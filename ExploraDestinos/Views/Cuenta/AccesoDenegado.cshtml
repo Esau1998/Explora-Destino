@@ -1,0 +1,87 @@
+﻿
+@{
+    ViewData["Title"] = "Acceso denegado";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Acceso denegado | Explora Destinos</title>
+
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #e8f4f1, #f5f7fa);
+            font-family: Arial, sans-serif;
+        }
+
+        .contenedor {
+            width: 100%;
+            max-width: 480px;
+            padding: 45px 35px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 12px 35px rgba(0,0,0,.09);
+            text-align: center;
+        }
+
+        .icono {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #174b43;
+            font-size: 28px;
+        }
+
+        p {
+            color: #697773;
+            line-height: 1.7;
+            margin: 18px 0 28px;
+        }
+
+        .btn-volver {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 9px;
+            background: #176b5b;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .btn-volver:hover {
+            background: #105447;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="contenedor">
+        <div class="icono">🔒</div>
+
+        <h1>Acceso denegado</h1>
+
+        <p>
+            No tienes los permisos necesarios para acceder a esta sección.
+            Si crees que esto es un error, comunícate con el administrador.
+        </p>
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="btn-volver">
+            Volver al inicio
+        </a>
+    </div>
+</body>
+</html>
